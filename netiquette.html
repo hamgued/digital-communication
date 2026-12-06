@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netiquette: Commenting in Online Discussions</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lab-teal:        #069494;
+    --lab-teal-light:  #e6f7f7;
+    --lab-black:       #1a1a1a;
+    --lab-white:       #ffffff;
+    --lab-grey-mid:    #555555;
+    --lab-grey-light:  #f5f5f5;
+    --lab-grey-border: #e0e0e0;
+    --lab-footer-bg:   #1a1a1a;
+    --lab-footer-text: #cccccc;
+    --green:        #057a55;
+    --green-light:  #def7ec;
+    --red:          #dc2626;
+    --red-light:    #fee2e2;
+    --yellow:       #c27803;
+    --yellow-light: #fdf6b2;
+    --purple:       #7c3aed;
+    --purple-light: #ede9fe;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--lab-black);
+    background: var(--lab-grey-light);
+    line-height: 1.6;
+  }
+
+  a { color: var(--lab-teal); }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--lab-white);
+    border-bottom: 1px solid var(--lab-grey-border);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .header-title { font-size: 0.875rem; font-weight: 700; color: var(--lab-black); }
+  .credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+
+  /* Hero */
+  .hero {
+    background: var(--lab-teal); color: var(--lab-white);
+    padding: 64px 24px; text-align: center;
+  }
+  .hero h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; }
+  .hero p.sub { font-size: 1.05rem; max-width: 680px; margin: 0 auto 20px; color: rgba(255,255,255,0.9); }
+  .hero .credit { color: rgba(255,255,255,0.85); }
+  .hero .credit a { color: var(--lab-white); }
+
+  /* Tabs */
+  .tabs-bar {
+    background: var(--lab-white);
+    border-bottom: 1px solid var(--lab-grey-border);
+    display: flex; flex-wrap: wrap;
+  }
+  .tabs-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: inherit; font-size: 0.875rem; font-weight: 700;
+    background: transparent; color: var(--lab-grey-mid);
+    border: none; border-bottom: 3px solid transparent;
+    padding: 16px 22px; cursor: pointer;
+  }
+  .tab-btn:hover { color: var(--lab-black); }
+  .tab-btn.active { background: var(--lab-teal); color: var(--lab-white); border-bottom-color: var(--lab-teal); }
+
+  /* Panels */
+  .panel { display: none; padding: 48px 0 64px; }
+  .panel.active { display: block; }
+  .panel h2 { font-size: 1.75rem; margin-bottom: 8px; }
+  .panel .intro { color: var(--lab-grey-mid); margin-bottom: 32px; max-width: 760px; }
+
+  /* Guideline groups */
+  .group { margin-bottom: 40px; }
+  .group-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    border-left: 4px solid var(--lab-teal); padding-left: 14px;
+  }
+  .group-head h3 { font-size: 1.25rem; }
+  .group-head .count { font-size: 0.875rem; color: var(--lab-grey-mid); }
+
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+    padding: 24px;
+  }
+  .card .rule { font-weight: 700; margin-bottom: 8px; }
+  .card .detail { font-size: 0.95rem; color: var(--lab-grey-mid); }
+  .card .ex {
+    margin-top: 12px; padding: 12px;
+    background: var(--lab-grey-light); border-left: 4px solid var(--lab-grey-border);
+    font-size: 0.9rem;
+  }
+  .card .ex .bad { color: var(--red); }
+  .card .ex .good { color: var(--green); display: block; margin-top: 6px; }
+
+  /* Rewrites */
+  .rewrite {
+    background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+    margin-bottom: 16px;
+  }
+  .rewrite .blunt {
+    padding: 20px 24px; font-size: 1.05rem;
+    border-left: 4px solid var(--red); background: var(--red-light);
+  }
+  .rewrite .blunt .label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+  .rewrite .controls { padding: 16px 24px; }
+  .btn {
+    font-family: inherit; font-size: 0.875rem; font-weight: 700;
+    background: var(--lab-teal); color: var(--lab-white);
+    border: none; padding: 10px 20px; cursor: pointer;
+  }
+  .btn:hover { background: #047070; }
+  .btn.secondary { background: transparent; color: var(--lab-teal); border: 1px solid var(--lab-teal); }
+  .reveal {
+    display: none;
+    border-top: 1px solid var(--lab-grey-border);
+  }
+  .reveal.open { display: block; }
+  .reveal .good {
+    padding: 20px 24px; font-size: 1.05rem;
+    border-left: 4px solid var(--green); background: var(--green-light);
+  }
+  .reveal .good .label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+  .reveal .why { padding: 16px 24px; font-size: 0.95rem; color: var(--lab-grey-mid); }
+  .reveal .why strong { color: var(--lab-black); }
+
+  /* Quiz */
+  .quiz-card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; }
+  .quiz-scenario {
+    background: var(--lab-grey-light); border-left: 4px solid var(--lab-grey-border);
+    padding: 16px; margin-bottom: 20px; font-size: 1.05rem;
+  }
+  .quiz-q { font-weight: 700; margin-bottom: 14px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    text-align: left; font-family: inherit; font-size: 0.95rem;
+    background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+    padding: 14px 16px; cursor: pointer;
+  }
+  .option:hover { border-color: var(--lab-teal); }
+  .option.correct { background: var(--green-light); border-left: 4px solid var(--green); }
+  .option.wrong { background: var(--red-light); border-left: 4px solid var(--red); }
+  .option:disabled { cursor: default; }
+  .feedback {
+    display: none; margin-top: 18px; padding: 16px;
+    background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); font-size: 0.95rem;
+  }
+  .feedback.show { display: block; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+  .progress { font-size: 0.875rem; color: var(--lab-grey-mid); }
+  .score-box { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); padding: 24px; text-align: center; }
+  .score-box h3 { margin-bottom: 8px; }
+
+  /* Sources */
+  .src-list { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; }
+  .src-list li { margin-bottom: 14px; list-style: none; padding-left: 18px; position: relative; }
+  .src-list li::before { content: "—"; position: absolute; left: 0; color: var(--lab-teal); }
+  .note { font-size: 0.95rem; color: var(--lab-grey-mid); margin-bottom: 20px; }
+
+  /* Footer */
+  footer {
+    background: var(--lab-footer-bg); color: var(--lab-footer-text);
+    padding: 40px 24px; text-align: center; font-size: 0.875rem;
+  }
+  footer a { color: var(--lab-white); }
+
+  @media (max-width: 768px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2rem; }
+    .panel { padding: 32px 0 40px; }
+  }
+  @media (max-width: 480px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 20px; }
+  }
+
+/* ── SITE NAV (links the three pages) ── */
+.site-nav { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
+.site-nav a:hover { color: var(--lab-black); }
+.site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a href="index.html">Digital Communication Skills</a>
+    <a href="plain-english.html">Plain English</a>
+    <a href="visuals-layout.html">Visuals and Layout</a>
+    <a href="digital-communication.html">Digital Communication</a>
+    <a href="netiquette.html" class="current">Netiquette</a>
+  </div>
+</nav>
+
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">Netiquette: Commenting in Online Discussions</div>
+    <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+      (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Netiquette in Online Discussions</h1>
+  <p class="sub">How to take part in forums and comment threads in a way that is respectful, relevant, and worth reading. Disagree well, stay on point, and improve your argument instead of raising your voice.</p>
+  <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+</section>
+
+<nav class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="guidelines">Guidelines</button>
+    <button class="tab-btn" data-tab="rewrites">Diplomatic Rewrites</button>
+    <button class="tab-btn" data-tab="quiz">Spot the Slip</button>
+    <button class="tab-btn" data-tab="sources">Sources</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- GUIDELINES -->
+  <section class="panel active" id="guidelines">
+    <h2>The Guidelines</h2>
+    <p class="intro">The same advice, grouped into three habits: keep your <strong>tone</strong> civil, keep your <strong>content</strong> useful, and keep your <strong>form</strong> tight. Click examples to see the difference between a blunt and a diplomatic version.</p>
+
+    <div class="group">
+      <div class="group-head">
+        <h3>Tone &amp; respect</h3>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="rule">Practice respectful disagreement</div>
+          <div class="detail">You can object without attacking. Soften the opener and aim at the idea.</div>
+          <div class="ex">
+            <span class="bad">"No, what a stupid idea…"</span>
+            <span class="good">"I'm afraid I can't agree…"</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="rule">No personal attacks. Be courteous.</div>
+          <div class="detail">Criticise the claim, never the person.</div>
+          <div class="ex">
+            <span class="bad">"You're a complete idiot to say that!!"</span>
+            <span class="good">"What you said sounds a bit too much."</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="rule">Don't raise your voice; improve your argument</div>
+          <div class="detail">Volume does not make you right. Evidence does.</div>
+        </div>
+        <div class="card">
+          <div class="rule">All caps means you're yelling</div>
+          <div class="detail">Use normal case. Emphasis comes from wording, not shouting.</div>
+          <div class="ex">
+            <span class="bad">"IN MY OPINION…"</span>
+            <span class="good">"In my opinion…"</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="rule">Correct misunderstandings kindly</div>
+          <div class="detail">If someone has it wrong, help them in a friendly way rather than pouncing.</div>
+          <div class="ex">
+            <span class="bad">"The Sun revolves around the Earth."</span>
+            <span class="good">"I'm afraid that's not correct. The Earth, like all other planets, revolves around the Sun."</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="rule">Ignore trolls if possible</div>
+          <div class="detail">Provocation wants a reaction. Don't feed it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <h3>Content &amp; relevance</h3>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="rule">Add value to the conversation</div>
+          <div class="detail">Say something that moves the discussion forward.</div>
+          <div class="ex"><span class="bad">"me, too" doesn't add value.</span></div>
+        </div>
+        <div class="card">
+          <div class="rule">Stay on topic; avoid faulty analogies</div>
+          <div class="detail">If the discussion is about apples, don't switch to oranges. Don't juxtapose unrelated things.</div>
+          <div class="ex"><span class="bad">"Cars cause more deaths than guns. If we ban firearms, we must also ban cars."</span></div>
+        </div>
+        <div class="card">
+          <div class="rule">Avoid confirmation bias</div>
+          <div class="detail">The tendency to seek out only information that confirms what you already believe. Look for what might prove you wrong.</div>
+        </div>
+        <div class="card">
+          <div class="rule">Don't fixate on minor language mistakes</div>
+          <div class="detail">Many participants write in a second language. Engage with the point, not the typo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <h3>Form &amp; brevity</h3>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="rule">Be brief</div>
+          <div class="detail">You're not writing a blog post. Make the point and stop.</div>
+        </div>
+        <div class="card">
+          <div class="rule">Avoid redundancy</div>
+          <div class="detail">Read previous comments before posting so you don't repeat what's already there.</div>
+        </div>
+        <div class="card">
+          <div class="rule">Don't flood the forum</div>
+          <div class="detail">One considered post beats five rapid-fire ones.</div>
+        </div>
+        <div class="card">
+          <div class="rule">Don't praise yourself</div>
+          <div class="detail">Avoid making every comment sound like self-promotion.</div>
+        </div>
+        <div class="card">
+          <div class="rule">Remember you're a guest</div>
+          <div class="detail">You're commenting in someone else's space. Behave accordingly.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REWRITES -->
+  <section class="panel" id="rewrites">
+    <h2>Diplomatic Rewrites</h2>
+    <p class="intro">Each comment below is blunt or rude. Read it, decide how you would soften it, then reveal a diplomatic version and the principle behind it.</p>
+    <div id="rewrite-list"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="quiz">
+    <h2>Spot the Slip</h2>
+    <p class="intro">Each comment breaks one netiquette guideline. Choose which one.</p>
+    <div id="quiz-host"></div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="panel" id="sources">
+    <h2>Sources</h2>
+    <ul class="src-list">
+      <li>The canonical source on online etiquette: Shea, Virginia. 1994. <em>Netiquette</em>. [<a href="https://www.e-booksdirectory.com/details.php?ebook=4201" target="_blank">read online (free)</a>]</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    — Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a></p>
+  <p>Created with Claude Opus 5 and Fable 5.1.</p>
+</footer>
+
+<script>
+  // ---- Tabs ----
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ---- Diplomatic Rewrites ----
+  const rewrites = [
+    {
+      blunt: "No, what a stupid idea\u2026",
+      good: "I'm afraid I can't agree with that\u2026",
+      why: "<strong>Practice respectful disagreement.</strong> Open with a hedge and disagree with the idea, not the person."
+    },
+    {
+      blunt: "You're a complete idiot to say that!!",
+      good: "What you said sounds a bit too much.",
+      why: "<strong>No personal attacks.</strong> Insults end the conversation; a measured response keeps it open."
+    },
+    {
+      blunt: "IN MY OPINION YOU'RE ALL WRONG.",
+      good: "In my opinion, I'd see this a little differently.",
+      why: "<strong>All caps means you're yelling, and you don't raise your voice \u2014 you improve your argument.</strong> Drop the caps and the absolutism."
+    },
+    {
+      blunt: "The Sun revolves around the Earth.",
+      good: "I'm afraid that's not correct. The Earth, like all other planets, revolves around the Sun.",
+      why: "<strong>Correct misunderstandings kindly.</strong> Point out the error in a friendly way and supply the right information."
+    }
+  ];
+
+  const rlist = document.getElementById('rewrite-list');
+  rewrites.forEach((r, i) => {
+    const block = document.createElement('div');
+    block.className = 'rewrite';
+    block.innerHTML = `
+      <div class="blunt"><span class="label">Blunt</span>${r.blunt}</div>
+      <div class="controls"><button class="btn" data-i="${i}">Reveal diplomatic version</button></div>
+      <div class="reveal" id="reveal-${i}">
+        <div class="good"><span class="label">Diplomatic</span>${r.good}</div>
+        <div class="why">${r.why}</div>
+      </div>`;
+    rlist.appendChild(block);
+  });
+  rlist.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rev = document.getElementById('reveal-' + btn.dataset.i);
+      const open = rev.classList.toggle('open');
+      btn.textContent = open ? 'Hide diplomatic version' : 'Reveal diplomatic version';
+    });
+  });
+
+  // ---- Quiz ----
+  const questions = [
+    {
+      scenario: "\u201CCars cause many more deaths than guns. If we are banning firearms, we must also ban cars.\u201D",
+      q: "Which guideline does this break?",
+      options: [
+        "Avoid faulty analogies / juxtaposing unrelated things",
+        "Be brief",
+        "Don't flood the forum",
+        "Ignore trolls"
+      ],
+      answer: 0,
+      explain: "The two cases aren't comparable in the way claimed \u2014 it's a faulty analogy that pulls the discussion off topic."
+    },
+    {
+      scenario: "\u201Cme, too\u201D",
+      q: "Which guideline does this break?",
+      options: [
+        "No personal attacks",
+        "Add value to the conversation",
+        "Avoid all caps",
+        "Stay on topic"
+      ],
+      answer: 1,
+      explain: "Agreeing without adding anything doesn't move the discussion forward."
+    },
+    {
+      scenario: "\u201CYOU CLEARLY HAVE NO IDEA WHAT YOU ARE TALKING ABOUT.\u201D",
+      q: "Which two problems are at work here? Pick the best single answer.",
+      options: [
+        "Off-topic and redundant",
+        "All caps (yelling) and a personal attack",
+        "Confirmation bias",
+        "Self-praise"
+      ],
+      answer: 1,
+      explain: "The capitals read as shouting and the comment targets the person rather than the argument."
+    },
+    {
+      scenario: "A user posts six near-identical replies within two minutes, each restating their last point.",
+      q: "Which guideline does this break?",
+      options: [
+        "Don't flood the forum",
+        "Be courteous",
+        "Avoid confirmation bias",
+        "Remember you're a guest"
+      ],
+      answer: 0,
+      explain: "Rapid, repetitive posting floods the thread and crowds out other voices."
+    },
+    {
+      scenario: "\u201CI only read articles that prove I was right all along, and they all agree with me.\u201D",
+      q: "Which thinking trap is on display?",
+      options: [
+        "Faulty analogy",
+        "Confirmation bias",
+        "Trolling",
+        "Redundancy"
+      ],
+      answer: 1,
+      explain: "Seeking out only information that confirms an existing belief is confirmation bias."
+    },
+    {
+      scenario: "\u201CYour gramar is terible and you wrote 'definately' \u2014 nobody should listen to you.\u201D",
+      q: "Which guideline does this break?",
+      options: [
+        "Be brief",
+        "Don't fixate on minor language mistakes",
+        "Don't flood the forum",
+        "Add value"
+      ],
+      answer: 1,
+      explain: "Many people post in a second language. Pick apart the argument, not the spelling."
+    }
+  ];
+
+  let qIndex = 0, score = 0, answered = false;
+  const host = document.getElementById('quiz-host');
+
+  function renderQuestion() {
+    answered = false;
+    const item = questions[qIndex];
+    host.innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-scenario">${item.scenario}</div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="quiz-nav">
+          <span class="progress">Question ${qIndex + 1} of ${questions.length} \u2014 Score: ${score}</span>
+          <button class="btn" id="next" style="display:none;">${qIndex === questions.length - 1 ? 'See results' : 'Next'}</button>
+        </div>
+      </div>`;
+    const opts = document.getElementById('options');
+    item.options.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'option';
+      b.textContent = text;
+      b.addEventListener('click', () => selectOption(i, b));
+      opts.appendChild(b);
+    });
+  }
+
+  function selectOption(i, btn) {
+    if (answered) return;
+    answered = true;
+    const item = questions[qIndex];
+    const allBtns = document.querySelectorAll('.option');
+    allBtns.forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === item.answer) b.classList.add('correct');
+    });
+    const fb = document.getElementById('feedback');
+    if (i === item.answer) {
+      score++;
+      fb.innerHTML = '<strong>Correct.</strong> ' + item.explain;
+    } else {
+      btn.classList.add('wrong');
+      fb.innerHTML = '<strong>Not quite.</strong> ' + item.explain;
+    }
+    fb.classList.add('show');
+    document.querySelector('.progress').textContent =
+      `Question ${qIndex + 1} of ${questions.length} \u2014 Score: ${score}`;
+    document.getElementById('next').style.display = 'inline-block';
+  }
+
+  function showResults() {
+    host.innerHTML = `
+      <div class="score-box">
+        <h3>You scored ${score} / ${questions.length}</h3>
+        <p style="margin-bottom:18px;">${score === questions.length ? 'Full marks \u2014 you spotted every slip.' : 'Review the guidelines and try again to sharpen your eye.'}</p>
+        <button class="btn" id="restart">Try again</button>
+      </div>`;
+    document.getElementById('restart').addEventListener('click', () => {
+      qIndex = 0; score = 0; renderQuestion();
+    });
+  }
+
+  host.addEventListener('click', e => {
+    if (e.target.id === 'next') {
+      if (qIndex === questions.length - 1) { showResults(); }
+      else { qIndex++; renderQuestion(); }
+    }
+  });
+
+  renderQuestion();
+</script>
+</body>
+</html>

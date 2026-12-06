@@ -42,7 +42,7 @@ a:hover { text-decoration: none; }
 .hero .credit a { color: var(--lab-white); }
 
 .container { max-width: 1200px; margin: 0 auto; padding: 64px 24px 80px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 a.card {
   display: block; background: var(--lab-white); border: 1px solid var(--lab-grey-border);
   border-top: 4px solid var(--lab-teal); padding: 24px; color: var(--lab-black); text-decoration: none;
@@ -58,7 +58,7 @@ footer.site-footer a { color: var(--lab-white); }
 footer.site-footer p { margin-bottom: 8px; }
 
 @media (max-width: 768px) {
-  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
   .container { padding: 40px 20px 60px; }
   .hero { padding: 40px 20px; }
   .hero h1 { font-size: 1.875rem; }
@@ -80,6 +80,7 @@ footer.site-footer p { margin-bottom: 8px; }
     <a href="plain-english.html">Plain English</a>
     <a href="visuals-layout.html">Visuals and Layout</a>
     <a href="digital-communication.html">Digital Communication</a>
+    <a href="netiquette.html">Netiquette</a>
   </div>
 </nav>
 
@@ -92,7 +93,7 @@ footer.site-footer p { margin-bottom: 8px; }
 
 <section class="hero">
   <h1>Digital Communication Skills</h1>
-  <p class="lede">Three study tools on writing clearly, designing readable documents and understanding the field.</p>
+  <p class="lede">Four study tools on writing clearly, designing readable documents, understanding the field and commenting online.</p>
   <div class="credit">
     Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
     (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
@@ -101,7 +102,7 @@ footer.site-footer p { margin-bottom: 8px; }
 </section>
 
 <main class="container">
-  <div class="grid-3">
+  <div class="grid-2">
     <a class="card" href="plain-english.html">
       <h2>Plain English</h2>
       <p>Seven ways to make your writing clearer, with tools and exercises to practise each one.</p>
@@ -116,6 +117,11 @@ footer.site-footer p { margin-bottom: 8px; }
       <h2>Digital Communication</h2>
       <p>What the field is, which skills employers ask for, and where the careers are.</p>
       <span class="go">Open Digital Communication &rarr;</span>
+    </a>
+    <a class="card" href="netiquette.html">
+      <h2>Netiquette</h2>
+      <p>How to take part in forums and comment threads in a way that is respectful, relevant and worth reading.</p>
+      <span class="go">Open Netiquette &rarr;</span>
     </a>
   </div>
 </main>
