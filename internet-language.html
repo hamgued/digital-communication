@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Language — LAB Language Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --lab-teal:        #069494;
+  --lab-teal-light:  #e6f7f7;
+  --lab-black:       #1a1a1a;
+  --lab-white:       #ffffff;
+  --lab-grey-mid:    #555555;
+  --lab-grey-light:  #f5f5f5;
+  --lab-grey-border: #e0e0e0;
+  --lab-footer-bg:   #1a1a1a;
+  --lab-footer-text: #cccccc;
+}
+body { font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; line-height: 1.65; color: var(--lab-black); background: var(--lab-grey-light); }
+a { color: var(--lab-teal); }
+a:hover { text-decoration: none; }
+.site-header { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); padding: 14px 24px; }
+.site-header .inner { max-width: 1200px; margin: 0 auto; }
+.site-header .course { font-size: 0.875rem; font-weight: 700; }
+.site-header .credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+.hero { background: var(--lab-teal); color: var(--lab-white); padding: 64px 24px; text-align: center; }
+.hero h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 14px; }
+.hero p.lede { max-width: 720px; margin: 0 auto 20px; font-size: 1.0625rem; }
+.hero .credit { font-size: 0.875rem; color: var(--lab-white); }
+.hero .credit a { color: var(--lab-white); }
+.tabs-bar { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); display: flex; flex-wrap: wrap; }
+.tabs-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-wrap: wrap; }
+.tab-btn { font-family: inherit; font-size: 0.875rem; font-weight: 700; padding: 16px 20px; border: none; background: transparent; color: var(--lab-grey-mid); cursor: pointer; }
+.tab-btn:hover { color: var(--lab-black); }
+.tab-btn.active { background: var(--lab-teal); color: var(--lab-white); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.container { max-width: 820px; margin: 0 auto; padding: 64px 24px 80px; }
+h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 12px; }
+h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+p { margin-bottom: 14px; }
+.lead { color: var(--lab-grey-mid); margin-bottom: 24px; }
+.section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--lab-grey-mid); border-bottom: 1px solid var(--lab-grey-border); padding-bottom: 8px; margin: 44px 0 18px; }
+.card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 16px; }
+.card .num { display: inline-block; background: var(--lab-teal); color: var(--lab-white); font-weight: 700; font-size: 0.875rem; padding: 2px 10px; margin-right: 8px; }
+.card h3 { display: inline; }
+.card p { margin-top: 12px; margin-bottom: 0; }
+.ex { margin-top: 12px; padding: 10px 14px; background: var(--lab-grey-light); border-left: 4px solid var(--lab-grey-border); font-size: 0.9375rem; }
+.callout { padding: 16px 20px; margin: 20px 0; font-size: 0.9375rem; background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+ul.plain { margin: 0 0 16px 20px; }
+ul.plain li { margin-bottom: 6px; }
+table.scale { width: 100%; border-collapse: collapse; background: var(--lab-white); border: 1px solid var(--lab-grey-border); margin-bottom: 16px; }
+table.scale th, table.scale td { padding: 10px 14px; border-bottom: 1px solid var(--lab-grey-border); text-align: left; font-size: 0.9375rem; vertical-align: top; }
+table.scale th { background: var(--lab-grey-light); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .06em; }
+.video-wrap { position: relative; padding-top: 56.25%; background: var(--lab-black); margin-bottom: 16px; }
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ref { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 20px 24px; margin-bottom: 14px; font-size: 0.9375rem; }
+.ref .hang { padding-left: 2em; text-indent: -2em; margin-bottom: 0; }
+.ref .meta { font-size: 0.8125rem; color: var(--lab-grey-mid); margin-top: 8px; margin-bottom: 0; }
+.feat { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 16px 20px; margin-bottom: 10px; }
+.feat h3 { font-size: 1.0625rem; margin-bottom: 4px; }
+.feat p { margin-bottom: 8px; }
+.feat .ex { margin-top: 0; }
+footer.site-footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; font-size: 0.875rem; }
+footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
+footer.site-footer a { color: var(--lab-white); }
+footer.site-footer p { margin-bottom: 8px; }
+@media (max-width: 768px) {
+  .container { padding: 40px 20px 60px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 1.875rem; }
+}
+
+/* ── SITE NAV (links the three pages) ── */
+.site-nav { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
+.site-nav a:hover { color: var(--lab-black); }
+.site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a href="index.html">Digital Communication Skills</a>
+    <a href="plain-english.html">Plain English</a>
+    <a href="visuals-layout.html">Visuals and Layout</a>
+    <a href="digital-communication.html">Digital Communication</a>
+    <a href="internet-language.html" class="current">Internet Language</a>
+    <a href="netiquette.html">Netiquette</a>
+  </div>
+</nav>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="course">Internet Language</div>
+    <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Internet Language</h1>
+  <p class="lede">How people write online: informal spellings, emoji, hashtags, laughter and algospeak.</p>
+  <div class="credit">
+    Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a>)
+  </div>
+</section>
+
+<nav class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="features">1 · Seven Features</button>
+    <button class="tab-btn" data-tab="laughing">2 · Laughing Online</button>
+    <button class="tab-btn" data-tab="algospeak">3 · Algospeak</button>
+    <button class="tab-btn" data-tab="history">4 · Internet English</button>
+    <button class="tab-btn" data-tab="sources">5 · Sources</button>
+  </div>
+</nav>
+
+<!-- 1 · SEVEN FEATURES -->
+<div class="tab-panel active" id="tab-features">
+<div class="container">
+  <h2>Seven features of online language</h2>
+  <p class="lead">Linguist Gretchen McCulloch (2015) argues that online writing makes English more flexible, not worse. People who use internet slang also tend to do well in standard English, because they know when each style fits.</p>
+  <div class="feat"><h3>1. Hashtags</h3>
+    <p>Some hashtags link posts on the same topic; others add a comment or a feeling.</p>
+    <div class="ex"><strong>Examples:</strong> <em>#WorldCup</em>, <em>#COP30</em> (topic) · <em>Missed the bus again #mondaymood</em>, <em>Finally finished my thesis #nofilter #proud</em> (comment)</div></div>
+  <div class="feat"><h3>2. Showing how formal you are</h3>
+    <p>Informal spellings are not mistakes: they signal that the writer feels relaxed and close to the reader.</p>
+    <div class="ex"><strong>Examples:</strong> <em>u coming tonight?</em> · <em>rlly</em> for <em>really</em> · <em>k</em> for <em>OK</em> · <em>idk</em> (<em>I don't know</em>) · <em>ngl</em> (<em>not gonna lie</em>) · <em>thx</em></div></div>
+  <div class="feat"><h3>3. Writing with pictures</h3>
+    <p>Emoji, GIFs and photos do the work of faces, voices and gestures.</p>
+    <div class="ex"><strong>Examples:</strong> <em>Nice job 👍</em> · <em>I can't believe it 😂</em> · <em>Exam tomorrow 😬</em> · <em>Thank you so much 🙏</em> · a reaction GIF instead of a reply</div></div>
+  <div class="feat"><h3>4. Ending a conversation</h3>
+    <p>A like or a heart closes an exchange: it says "seen, and I feel positive".</p>
+    <div class="ex"><strong>Examples:</strong> a ❤️ under <em>See you at 6!</em> · a 👍 on a colleague's <em>I've sent the file</em> · liking the last message in a group chat</div></div>
+  <div class="feat"><h3>5. Marking sarcasm</h3>
+    <p>Writers have found quiet ways to show they do not mean what they write.</p>
+    <div class="ex"><strong>Examples:</strong> <em>Oh great, another Monday 🙃</em> · <em>/s</em> at the end of a post · <em>sooo helpful</em> · <em>Wow. Just wow.</em> · <em>Thanks for the *very* clear instructions</em></div></div>
+  <div class="feat"><h3>6. Mapping dialects</h3>
+    <p>Posts with location data show linguists where people use particular words.</p>
+    <div class="ex"><strong>Examples:</strong> <em>y'all</em> in the southern United States · <em>and all that</em> in New York · <em>wee</em> (small) in Scotland · <em>arvo</em> (afternoon) in Australia</div></div>
+  <div class="feat"><h3>7. More writing practice</h3>
+    <p>Most people now write every day online, which should help formal writing too.</p>
+    <div class="ex"><strong>Examples:</strong> group chats, comments, reviews, posts and texts every day, not only essays at school</div></div>
+
+  <div class="callout">
+    <p><strong>What to look for in an online discussion:</strong> abbreviations and informal spellings, emoji and GIFs, hashtags and @-mentions, signs of sarcasm, and capitals, repeated letters or missing punctuation used for effect.</p>
+  </div>
+</div>
+</div>
+
+<!-- 2 · LAUGHING ONLINE -->
+<div class="tab-panel" id="tab-laughing">
+<div class="container">
+  <h2>Laughing online</h2>
+  <p class="lead">McCulloch (2023) collects sixteen ways to laugh in writing. The forms are not equal: some show a big laugh, some only a smile.</p>
+
+  <table class="scale">
+    <thead><tr><th>Type</th><th>Examples</th><th>What they show</th></tr></thead>
+    <tbody>
+      <tr><td>Acronyms</td><td><em>LOL</em>, <em>lolol</em>, <em>LMAO</em>, <em>LMFAO</em>, <em>ROFL</em>, <em>IJBOL</em> (<em>I just burst out laughing</em>)</td><td><em>LOL</em> has weakened and often just means friendly; <em>LMAO</em> and <em>IJBOL</em> show real laughter</td></tr>
+      <tr><td>Haha</td><td><em>heh</em>, <em>hehe</em>, <em>haha</em>, <em>hahahaha</em>, <em>HAHA</em>, <em>mwahaha</em> (evil laugh)</td><td>Plain <em>haha</em> is mild; longer forms and capitals are stronger</td></tr>
+      <tr><td>Other languages</td><td><em>jajaja</em> (Spanish), <em>5555</em> (Thai), <em>ㅋㅋㅋ</em> (Korean), <em>mdr</em> (French), <em>kkkk</em> (Brazilian Portuguese)</td><td>The same idea with each language's own sounds or abbreviations</td></tr>
+      <tr><td>Pictures</td><td>😂, 🤣, 💀 (<em>I'm dead</em>, i.e. very funny), <em>:D</em>, <em>XD</em>, stickers, GIFs, a selfie</td><td>😂 is the most used, though some younger users find it uncool</td></tr>
+      <tr><td>Quiet amusement</td><td><em>LQTM</em> (<em>laughing quietly to myself</em>), <em>NE</em> (<em>nose exhale</em>)</td><td>Only slightly funny</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The general rule:</strong> short and lower case is weaker (<em>ha</em>, <em>lol</em>); long, repeated or in capitals is stronger (<em>HAHAHA</em>, <em>lolllll</em>).</p>
+  </div>
+</div>
+</div>
+
+<!-- 3 · ALGOSPEAK -->
+<div class="tab-panel" id="tab-algospeak">
+<div class="container">
+  <h2>Algospeak</h2>
+  <p class="lead"><strong>Algospeak</strong> (<em>algorithm</em> + <em>speak</em>) is coded language that people use so that automatic moderation does not flag, remove or hide their posts (Merriam-Webster, n.d.).</p>
+
+  <p>Platforms such as TikTok and Instagram use algorithms to filter words seen as sensitive. These filters can also block serious content, for example posts about health, sexuality or violence. Users therefore invent new ways of saying the same thing (AlgoSpeak, n.d.).</p>
+
+  <table class="scale">
+    <thead><tr><th>Technique</th><th>Examples</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td>Replacement words</td><td><em>unalive</em></td><td>dead, kill</td></tr>
+      <tr><td>Changed spelling</td><td><em>seggs</em></td><td>sex</td></tr>
+      <tr><td>Similar sound</td><td><em>leg booty</em></td><td>LGBTQ</td></tr>
+      <tr><td>Similar-looking words</td><td><em>panini</em>, <em>panda express</em></td><td>pandemic</td></tr>
+      <tr><td>Symbols in words</td><td><em>c0vid</em>, <em>v@ccine</em></td><td>COVID, vaccine</td></tr>
+      <tr><td>Euphemism</td><td><em>grippy sock vacation</em></td><td>a stay in a psychiatric hospital</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.875rem;color:var(--lab-grey-mid)">Examples from Merriam-Webster (n.d.) and Dictionary.com (n.d.); <em>c0vid</em>, <em>v@ccine</em> and <em>grippy sock vacation</em> added for illustration.</p>
+
+  <p class="section-label">Not entirely new</p>
+  <p>People have long used coded language to get around censorship. Early internet users wrote <em>leetspeak</em>, replacing letters with numbers and symbols (<em>h4ck3r</em> for <em>hacker</em>) to get past word filters (AlgoSpeak, n.d.).</p>
+
+  <div class="callout">
+    <p><strong>Think about it:</strong> what happens to a coded word such as <em>unalive</em> when people use it outside social media, where no filter blocks the original word?</p>
+  </div>
+</div>
+</div>
+
+<!-- 4 · INTERNET ENGLISH -->
+<div class="tab-panel" id="tab-history">
+<div class="container">
+  <h2>Internet English</h2>
+  <p class="lead">A one-minute video from the Open University&rsquo;s series <em>The History of English in Ten Minutes</em> (2011).</p>
+
+  <div class="video-wrap">
+    <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/OPltpdu9KGM?enablejsapi=1" title="The History of English: Internet English" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+  </div>
+
+  <ul class="plain">
+    <li><strong>1972:</strong> the first email; the internet follows as a free global space for sharing information.</li>
+    <li><strong>Typing returns:</strong> before the internet, English changed mainly through speech.</li>
+    <li><strong>New words:</strong> <em>download</em>, <em>toolbar</em>, <em>firewall</em>, <em>blog</em>, <em>reboot</em>, <em>poke</em>.</li>
+    <li><strong>Abbreviations:</strong> <em>IMHO</em> (<em>in my humble opinion</em>), <em>BTW</em> (<em>by the way</em>), <em>LOL</em>.</li>
+    <li><strong>Old words, new uses:</strong> <em>fail</em> as a noun for a mistake or an accident (<em>That was an epic fail</em>).</li>
+    <li><strong>Into speech:</strong> some of these forms are now spoken, too.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Note:</strong> the video is from 2011. Which of its examples still feel current?</p>
+  </div>
+</div>
+</div>
+
+<!-- 5 · SOURCES -->
+<div class="tab-panel" id="tab-sources">
+<div class="container">
+  <h2>Sources</h2>
+  <p class="lead">The sources summarised on this page.</p>
+
+  <div class="ref">
+    <p class="hang">AlgoSpeak. (n.d.). <em>What is algospeak?</em> <a href="https://www.algospeak.net/what-is-algospeak" target="_blank">https://www.algospeak.net/what-is-algospeak</a></p>
+    <p class="meta">A source of tab 3: definition, reasons and history.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Dictionary.com. (n.d.). <em>Algospeak</em>. <a href="https://www.dictionary.com/culture/slang/algospeak" target="_blank">https://www.dictionary.com/culture/slang/algospeak</a></p>
+    <p class="meta">A source of tab 3: examples.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">McCulloch, G. (2015, September 20). <em>7 ways the internet is improving language</em>. Mental Floss. <a href="https://www.mentalfloss.com/article/68696/7-ways-internet-improving-language" target="_blank">https://www.mentalfloss.com/article/68696/7-ways-internet-improving-language</a></p>
+    <p class="meta">The source of tab 1.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">McCulloch, G. (2023). <em>16 ways to laugh online</em>. Mental Floss. <a href="https://www.mentalfloss.com/article/63935/15-ways-laugh-online" target="_blank">https://www.mentalfloss.com/article/63935/15-ways-laugh-online</a></p>
+    <p class="meta">The source of tab 2. First published in 2015 and updated in 2023.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Merriam-Webster. (n.d.). <em>Algospeak</em>. <a href="https://www.merriam-webster.com/slang/algospeak" target="_blank">https://www.merriam-webster.com/slang/algospeak</a></p>
+    <p class="meta">A source of tab 3: definition and examples.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">The Open University. (2011). <em>The history of English: Internet English (9/10)</em> [Video]. YouTube. <a href="https://youtu.be/OPltpdu9KGM" target="_blank">https://youtu.be/OPltpdu9KGM</a></p>
+    <p class="meta">The source of tab 4. A <a href="https://media-podcast.open.ac.uk/feeds/history-of-english/transcript/historyofenglish09_01478_14767.pdf" target="_blank">transcript</a> is available from the Open University.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>Copyright.</strong> This page summarises the sources in different words and does not reproduce them. Read and watch the originals at the links above.</p>
+    <p><strong>Examples.</strong> Some examples on this page were added for illustration and do not come from the sources.</p>
+  </div>
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
+       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+    <p>Sources: AlgoSpeak (n.d.); Dictionary.com (n.d.); McCulloch (2015, 2023); Merriam-Webster (n.d.); The Open University (2011).</p>
+    <p>Created with Claude Opus 5.5.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    document.querySelectorAll('iframe').forEach(f => {
+      try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); } catch (e) {}
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
