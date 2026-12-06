@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Communication Explorer — LAB Language Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lab-teal:        #069494;
+  --lab-teal-light:  #e6f7f7;
+  --lab-black:       #1a1a1a;
+  --lab-white:       #ffffff;
+  --lab-grey-mid:    #555555;
+  --lab-grey-light:  #f5f5f5;
+  --lab-grey-border: #e0e0e0;
+  --lab-footer-bg:   #1a1a1a;
+  --lab-footer-text: #cccccc;
+  --green:        #057a55;
+  --green-light:  #def7ec;
+  --red:          #dc2626;
+  --red-light:    #fee2e2;
+  --yellow:       #c27803;
+  --yellow-light: #fdf6b2;
+  --purple:       #7c3aed;
+  --purple-light: #ede9fe;
+}
+
+body {
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--lab-black);
+  background: var(--lab-grey-light);
+}
+
+a { color: var(--lab-teal); }
+a:hover { text-decoration: none; }
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--lab-white);
+  border-bottom: 1px solid var(--lab-grey-border);
+  padding: 14px 24px;
+  position: sticky; top: 0; z-index: 100;
+}
+.site-header .inner { max-width: 1200px; margin: 0 auto; }
+.site-header .course { font-size: 0.875rem; font-weight: 700; }
+.site-header .credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--lab-teal);
+  color: var(--lab-white);
+  padding: 64px 24px;
+  text-align: center;
+}
+.hero h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 14px; }
+.hero p.lede { max-width: 720px; margin: 0 auto 20px; font-size: 1.0625rem; }
+.hero .credit { font-size: 0.875rem; color: var(--lab-white); }
+.hero .credit a { color: var(--lab-white); }
+
+/* ── TAB BAR ── */
+.tabs-bar {
+  background: var(--lab-white);
+  border-bottom: 1px solid var(--lab-grey-border);
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: 51px; z-index: 99;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: inherit; font-size: 0.875rem; font-weight: 700;
+  padding: 16px 20px; border: none; background: transparent;
+  color: var(--lab-grey-mid); cursor: pointer; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--lab-black); }
+.tab-btn.active { background: var(--lab-teal); color: var(--lab-white); }
+
+/* ── PANELS ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 64px 24px 80px; }
+.narrow { max-width: 820px; }
+
+h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 12px; }
+h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+p { margin-bottom: 14px; }
+.section-label {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--lab-grey-mid);
+  border-bottom: 1px solid var(--lab-grey-border);
+  padding-bottom: 8px; margin: 44px 0 18px;
+}
+.lead { color: var(--lab-grey-mid); margin-bottom: 24px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+  padding: 24px; margin-bottom: 16px;
+}
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+/* ── CALLOUTS ── */
+.callout { padding: 16px 20px; margin: 20px 0; font-size: 0.9375rem; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.note  { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); }
+.callout.warn  { background: var(--yellow-light);   border-left: 4px solid var(--yellow); }
+.callout.ok    { background: var(--green-light);    border-left: 4px solid var(--green); }
+.callout.bad   { background: var(--red-light);      border-left: 4px solid var(--red); }
+.callout.lang  { background: var(--purple-light);   border-left: 4px solid var(--purple); }
+.callout strong { display: inline; }
+
+/* ── CHANNEL EXPLORER ── */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip {
+  font-family: inherit; font-size: 0.875rem; font-weight: 500;
+  padding: 8px 16px; border: 1px solid var(--lab-grey-border);
+  background: var(--lab-white); color: var(--lab-black); cursor: pointer;
+}
+.chip:hover { border-color: var(--lab-teal); }
+.chip.active { background: var(--lab-teal); color: var(--lab-white); border-color: var(--lab-teal); }
+#channel-out { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; min-height: 150px; }
+#channel-out .k { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-grey-mid); }
+
+/* ── ACCORDION ── */
+details.acc { background: var(--lab-white); border: 1px solid var(--lab-grey-border); margin-bottom: 10px; }
+details.acc summary {
+  padding: 16px 20px; font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 12px;
+}
+details.acc summary::-webkit-details-marker { display: none; }
+details.acc summary::after { content: '+'; margin-left: auto; font-weight: 700; color: var(--lab-teal); }
+details.acc[open] summary::after { content: '–'; }
+details.acc summary:hover { background: var(--lab-grey-light); }
+.acc-body { padding: 0 20px 20px; border-top: 1px solid var(--lab-grey-border); }
+.acc-body p:first-child { margin-top: 16px; }
+.tag {
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 9px; color: var(--lab-white); background: var(--lab-teal);
+}
+.tag.grey { background: var(--lab-grey-mid); }
+.tag.purple { background: var(--purple); }
+
+/* ── SKILL AUDIT ── */
+table.audit { width: 100%; border-collapse: collapse; background: var(--lab-white); border: 1px solid var(--lab-grey-border); }
+table.audit th, table.audit td { padding: 10px 14px; border-bottom: 1px solid var(--lab-grey-border); text-align: left; font-size: 0.9375rem; }
+table.audit th { background: var(--lab-grey-light); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .06em; }
+table.audit td.opt { text-align: center; width: 90px; }
+table.audit tr:last-child td { border-bottom: none; }
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: inherit; font-size: 0.9375rem; font-weight: 700;
+  padding: 12px 24px; border: 1px solid var(--lab-teal);
+  background: var(--lab-teal); color: var(--lab-white); cursor: pointer;
+}
+.btn:hover { background: var(--lab-black); border-color: var(--lab-black); }
+.btn.ghost { background: transparent; color: var(--lab-teal); }
+.btn.ghost:hover { background: var(--lab-teal); color: var(--lab-white); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* ── QUIZ ── */
+.q { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 16px; }
+.q .stem { font-weight: 700; margin-bottom: 14px; }
+.opt-btn {
+  display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.9375rem;
+  padding: 12px 16px; margin-bottom: 8px; cursor: pointer;
+  background: var(--lab-white); border: 1px solid var(--lab-grey-border); color: var(--lab-black);
+}
+.opt-btn:hover { border-color: var(--lab-teal); }
+.opt-btn.correct { background: var(--green-light); border-left: 4px solid var(--green); }
+.opt-btn.wrong   { background: var(--red-light);   border-left: 4px solid var(--red); }
+.fb { margin-top: 12px; padding: 14px 18px; font-size: 0.9375rem; display: none; }
+.fb.show { display: block; }
+.score-box { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; text-align: center; }
+.score-box .n { font-size: 2.5rem; font-weight: 700; color: var(--lab-teal); }
+
+/* ── SORTING ── */
+.sort-item {
+  background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+  padding: 14px 18px; margin-bottom: 10px;
+}
+.sort-item .txt { margin-bottom: 10px; font-size: 0.9375rem; }
+.sort-item .sbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.sbtn {
+  font-family: inherit; font-size: 0.8125rem; font-weight: 700;
+  padding: 7px 14px; border: 1px solid var(--lab-grey-border);
+  background: var(--lab-white); cursor: pointer; color: var(--lab-black);
+}
+.sbtn:hover { border-color: var(--lab-teal); }
+.sbtn.right { background: var(--green-light); border-color: var(--green); }
+.sbtn.wrongpick { background: var(--red-light); border-color: var(--red); }
+.sort-item .why { display: none; margin-top: 10px; font-size: 0.875rem; color: var(--lab-grey-mid); }
+.sort-item .why.show { display: block; }
+
+/* ── SOURCE / REFERENCE ── */
+.ref { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 20px 24px; margin-bottom: 14px; font-size: 0.9375rem; }
+.ref .hang { padding-left: 2em; text-indent: -2em; }
+.ref .meta { font-size: 0.8125rem; color: var(--lab-grey-mid); margin-top: 8px; }
+
+ul.plain { margin: 0 0 16px 20px; }
+ul.plain li { margin-bottom: 6px; }
+ol.plain { margin: 0 0 16px 22px; }
+ol.plain li { margin-bottom: 6px; }
+
+.back-top { display: inline-block; margin-top: 32px; font-size: 0.875rem; color: var(--lab-teal); cursor: pointer; font-weight: 700; }
+
+/* ── FOOTER ── */
+footer.site-footer {
+  background: var(--lab-footer-bg); color: var(--lab-footer-text);
+  padding: 40px 24px; font-size: 0.875rem;
+}
+footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
+footer.site-footer a { color: var(--lab-white); }
+footer.site-footer p { margin-bottom: 8px; }
+
+@media (max-width: 768px) {
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .container { padding: 40px 20px 60px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 1.875rem; }
+  .tabs-bar { top: 47px; }
+}
+@media (max-width: 480px) {
+  table.audit th, table.audit td { padding: 8px; font-size: 0.8125rem; }
+  table.audit td.opt { width: 56px; }
+}
+
+/* ── SITE NAV (links the three pages) ── */
+.site-nav { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
+.site-nav a:hover { color: var(--lab-black); }
+.site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a href="index.html">Digital Communication Skills</a>
+    <a href="plain-english.html">Plain English</a>
+    <a href="visuals-layout.html">Visuals and Layout</a>
+    <a href="digital-communication.html" class="current">Digital Communication</a>
+  </div>
+</nav>
+
+
+<header class="site-header">
+  <div class="inner">
+    <div class="course">What is Digital Communication?</div>
+    <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Digital Communication Explorer</h1>
+  <p class="lede">What the field is, which skills employers ask for, and where the careers are.</p>
+  <div class="credit">
+    Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)
+  </div>
+</section>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" data-tab="field">1 · The Field</button>
+  <button class="tab-btn" data-tab="cases">2 · Cases</button>
+  <button class="tab-btn" data-tab="skills">3 · Skills Check</button>
+  <button class="tab-btn" data-tab="careers">4 · Career Paths</button>
+  <button class="tab-btn" data-tab="quiz">5 · Quiz</button>
+  <button class="tab-btn" data-tab="sources">6 · Sources</button>
+</nav>
+
+
+<!-- ═══════════ 1 · THE FIELD ═══════════ -->
+<div class="tab-panel active" id="tab-field">
+<div class="container narrow">
+  <h2>What is digital communication?</h2>
+  <p class="lead">A definition and the channels the field covers.</p>
+
+  <div class="card">
+    <h3>Definition</h3>
+    <p><strong>Digital communication</strong> means all of an organization's online communication. Doyle (2025) explains that organizations use many digital channels — their website, mobile chat, blogs, social media and email — to reach customers, future customers, employees and other people they work with. The job covers everything from creating a brand's online material to building an audience that stays interested.</p>
+    <p>Two points follow from this definition:</p>
+    <ul class="plain">
+      <li>It belongs to <strong>organizations</strong>, not to individuals. Sending a message to a friend is digital, but it is not "digital communication" in this professional sense.</li>
+      <li>It combines <strong>technology and message</strong>. People in this field need both: they must know the tools and know what to say with them.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Channel explorer</p>
+  <p>Choose a channel to see what it is used for, who it reaches, and what kind of writing it needs.</p>
+
+  <div class="chip-row" id="chip-row">
+    <button class="chip active" data-ch="web">Website</button>
+    <button class="chip" data-ch="social">Social media</button>
+    <button class="chip" data-ch="email">Email</button>
+    <button class="chip" data-ch="blog">Blog / content hub</button>
+    <button class="chip" data-ch="chat">Mobile chat</button>
+    <button class="chip" data-ch="ugc">User-generated content</button>
+  </div>
+  <div id="channel-out"></div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 2 · CASES ═══════════ -->
+<div class="tab-panel" id="tab-cases">
+<div class="container narrow">
+  <h2>Three campaigns, three methods</h2>
+  <p class="lead">Doyle (2025) describes three examples. Each one succeeds in a different way, so it is useful to look at them separately.</p>
+
+  <details class="acc">
+    <summary><span class="tag">Personalization</span> Spotify Wrapped</summary>
+    <div class="acc-body">
+      <p>Every year, Spotify gives each user a summary of their own listening, presented as slides that are easy to share. The campaign started in 2013 as a "year in review" feature and has been redesigned many times since.</p>
+      <p><strong>How it works:</strong> the users share the content themselves. They share it because it is about <em>them</em>, so Spotify reaches a large audience without paying for advertising. Doyle also notes that the campaign uses language taken from social media trends, which makes the brand sound closer to its users.</p>
+      <p><strong>Reported figures:</strong> about 5 million site visits and over 1 million shares in 2015. By 2022 this had grown to more than 60 million shares from 90 million users. The growth came from repeated improvements, especially the personalized playlists and the slides built from each user's own listening history.</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><span class="tag">Trust</span> Airbnb and user-generated content</summary>
+    <div class="acc-body">
+      <p>Airbnb builds much of its image from photographs and videos made by its own guests, rather than from professional advertising.</p>
+      <p><strong>How it works:</strong> people trust other people. A recommendation that seems to come from an ordinary guest feels more believable than an advertisement, and it costs the company nothing to produce.</p>
+      <p><strong>Reported figures:</strong> Doyle (2025) cites survey results showing that about 92 percent of consumers trust content made by users more than other forms of advertising, and that 79 percent say this content influences what they buy. Because the guests make the content, Airbnb can use this method on a very large scale.</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><span class="tag">Timing</span> Cadbury Worldwide Hide</summary>
+    <div class="acc-body">
+      <p>During the pandemic, Cadbury used Google Maps to create a virtual Easter egg hunt. A buyer hid an egg at a chosen place on the map, the other person received a personal clue, and a real egg was then delivered to their home.</p>
+      <p><strong>How it works:</strong> the campaign answered a temporary situation — families could not meet — rather than a permanent need. This was both its strength and its weakness, because the same campaign could not be repeated the following year.</p>
+      <p><strong>Point to remember:</strong> when you analyse a campaign, always ask what situation it depended on. A campaign that works only once can still be very successful, but other organizations cannot simply copy it.</p>
+    </div>
+  </details>
+
+  <div class="callout note">
+    <p><strong>The three in one sentence each.</strong> Spotify turned personal data into content that people wanted to share. Airbnb used its guests' photographs to make the brand more believable. Cadbury responded to a temporary problem in society. Doyle (2025) reaches the same conclusion from all three examples: an organization that understands digital communication can reach far more people than advertising money alone could buy.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 3 · SKILLS AUDIT ═══════════ -->
+<div class="tab-panel" id="tab-skills">
+<div class="container narrow">
+  <h2>Skills employers ask for</h2>
+  <p class="lead">Doyle (2025) lists the ten skills that employers asked for most often in job advertisements between 2020 and 2022, and five personal qualities that recruiters value. Rate yourself, then read the result.</p>
+
+  <p class="section-label">Technical skills — rate yourself</p>
+  <table class="audit">
+    <thead><tr><th>Skill</th><th class="opt">Confident</th><th class="opt">Some</th><th class="opt">None</th></tr></thead>
+    <tbody id="audit-body"></tbody>
+  </table>
+  <div class="btn-row">
+    <button class="btn" id="audit-go">See my result</button>
+    <button class="btn ghost" id="audit-reset">Reset</button>
+  </div>
+  <div id="audit-out"></div>
+
+  <p class="section-label">Personal qualities — match the examples</p>
+  <p>Doyle lists five qualities that recruiters look for: flexibility, a commitment to lifelong learning, a love of storytelling, empathy, and curiosity. Read each example from a job application and decide which quality it shows.</p>
+  <div id="sort-zone"></div>
+
+  <div class="callout note">
+    <p><strong>Why this matters when you apply for a job.</strong> In a cover letter, simply naming a quality proves nothing. The reader cannot check a sentence like <em>"I am flexible and curious"</em>. The examples above work because each one describes something the person actually did. Show the quality with an example instead of using an adjective.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 4 · CAREER PATHS ═══════════ -->
+<div class="tab-panel" id="tab-careers">
+<div class="container narrow">
+  <h2>Six paths into the field</h2>
+  <p class="lead">Doyle (2025) describes six areas where digital communication jobs are growing. The list comes from the <a href="https://www.adma.com.au/" target="_blank">Association for Data-driven Marketing and Advertising</a> (ADMA), an industry organization.</p>
+
+  <details class="acc">
+    <summary><span class="tag">Planning</span> Digital strategy</summary>
+    <div class="acc-body">
+      <p>Deciding what an organization publishes, where, for whom and why, so that the content supports its wider goals. The result is a plan that tells everyone involved what their part is.</p>
+      <p><strong>Main skill:</strong> writing clear documents that other people can follow. <strong>Usual first step:</strong> a coordinator or assistant role, and strategy work later.</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><span class="tag">Technical</span> Marketing technology (MarTech)</summary>
+    <div class="acc-body">
+      <p>Choosing and running the software platforms that the communication work depends on. Doyle points to the growing use of customer data platforms, which keep customer information in one system instead of buying it from other companies.</p>
+      <p><strong>Main skill:</strong> explaining what the business needs to the people who build the software, and explaining the software back to the business. These roles must understand how the organization works well enough to choose the right platform.</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><span class="tag">Direct</span> Email marketing</summary>
+    <div class="acc-body">
+      <p>Many people predicted that email would disappear, but it still works. The professional skill is dividing the audience into groups and personalizing the message, instead of sending the same email to everyone.</p>
+      <p><strong>Evidence Doyle (2025) cites:</strong> a Litmus report found that 60 percent of retail, e-commerce and consumer goods companies personalized emails according to what customers had bought before in 2020, compared with 38 percent the year before.</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><span class="tag">Analytical</span> Data-driven marketing</summary>
+    <div class="acc-body">
+      <p>Testing different approaches, understanding the results, and reporting what a campaign actually achieved. People in these roles also make sure the work follows data-privacy laws.</p>
+      <p><strong>Main skill:</strong> explaining exactly what a number shows and what it does not show, in reports that non-experts can use.</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><span class="tag">Discovery</span> Search engine optimization</summary>
+    <div class="acc-body">
+      <p>Making content easy to find. This means improving the words on a website and its technical features so that it appears higher in search results. Doyle notes that voice assistants and AI search have made keywords sound more like natural speech.</p>
+      <p><strong>Main skill:</strong> writing that works for a human reader and for a search engine at the same time. <strong>Note:</strong> the rules change often, because search platforms update them regularly.</p>
+    </div>
+  </details>
+
+  <details class="acc">
+    <summary><span class="tag">Audience</span> Social media</summary>
+    <div class="acc-body">
+      <p>Planning and running campaigns on social platforms, and working as a community manager: listening to users and replying in the organization's voice. Doyle observes that videos made by users are now simpler and less polished, so understanding the audience matters more than professional production skills.</p>
+      <p><strong>Main skill:</strong> controlling tone. Writing as an organization while still sounding like a real person is difficult, and it is a language skill as much as a marketing one.</p>
+    </div>
+  </details>
+
+  <p class="section-label">Which path suits you?</p>
+  <p>Four questions. This is a way to start thinking about the choice, not a test.</p>
+  <div id="matcher"></div>
+  <div class="btn-row">
+    <button class="btn" id="match-go">Show suggestion</button>
+    <button class="btn ghost" id="match-reset">Reset</button>
+  </div>
+  <div id="match-out"></div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 5 · QUIZ ═══════════ -->
+<div class="tab-panel" id="tab-quiz">
+<div class="container narrow">
+  <h2>Check your understanding</h2>
+  <p class="lead">Seven questions on the field, the examples, the skills and the career paths. You have one attempt for each question.</p>
+  <div id="quiz-zone"></div>
+  <div class="score-box" id="score-box" style="display:none;">
+    <div class="n" id="score-n">0 / 7</div>
+    <p id="score-msg"></p>
+    <button class="btn ghost" id="quiz-reset">Try again</button>
+  </div>
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 6 · SOURCES ═══════════ -->
+<div class="tab-panel" id="tab-sources">
+<div class="container narrow">
+  <h2>Sources</h2>
+  <p class="lead">The source used to build this tool, and the other sources that it refers to.</p>
+
+  <p class="section-label">Source used to build this tool</p>
+  <div class="ref">
+    <p class="hang">Doyle, L. (2025, March 28). <em>What is digital communication? In-demand skills and careers</em>. Northeastern University Bachelor's Completion. <a href="https://bachelors-completion.northeastern.edu/knowledge-hub/what-is-digital-communication/" target="_blank">https://bachelors-completion.northeastern.edu/knowledge-hub/what-is-digital-communication/</a></p>
+    <p class="meta">All the content in tabs 1–4 comes from this article. It was first published in January 2019 and updated in March 2025.</p>
+  </div>
+
+  <p class="section-label">Other sources mentioned in the article</p>
+
+  <div class="ref">
+    <p class="hang">U.S. Bureau of Labor Statistics. (n.d.). <em>Advertising, promotions, and marketing managers</em>. Occupational Outlook Handbook. <a href="https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm" target="_blank">https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm</a></p>
+    <p class="meta">The source of the prediction about job growth.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Association for Data-driven Marketing and Advertising. <a href="https://www.adma.com.au/" target="_blank">https://www.adma.com.au/</a></p>
+    <p class="meta">The source of the six career areas in tab 4.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Litmus. (2020). <em>State of email report</em> (Fall ed.). <a href="https://www.litmus.com/resources/2020-state-of-email-report-fall-edition" target="_blank">https://www.litmus.com/resources/2020-state-of-email-report-fall-edition</a></p>
+    <p class="meta">The source of the figures on personalized email.</p>
+  </div>
+
+  <p class="section-label">How this tool was built</p>
+  <p>The content was adapted and reorganized from the source above for the Language Centre at <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>. The exercises, the skills check and the career questions were written for this tool.</p>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
+       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+    <p>Source: Doyle, L. (2025). <a href="https://bachelors-completion.northeastern.edu/knowledge-hub/what-is-digital-communication/" target="_blank">What is digital communication?</a> Northeastern University Bachelor's Completion.</p>
+    <p>Created with Claude Opus 5 and Fable 5.1.</p>
+  </div>
+</footer>
+
+<script>
+/* ── TABS ── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ── CHANNEL EXPLORER ── */
+const CHANNELS = {
+  web:    { name: 'Website',
+            use: 'The only channel the organization controls completely. All the others point to it.',
+            aud: 'People who are already looking for the organization.',
+            skill: 'Clear structure: headings, short sections and simple menu labels. Most readers scan a page before they read it.' },
+  social: { name: 'Social media',
+            use: 'Reaching new people, managing a community and running campaigns.',
+            aud: 'People who are not looking for you, so you must give them a reason to stop.',
+            skill: 'Controlling tone: sounding official and human at the same time.' },
+  email:  { name: 'Email',
+            use: 'Direct messages to people who have already agreed to receive them.',
+            aud: 'Existing contacts, divided into groups by interest or behaviour.',
+            skill: 'Writing strong subject lines and first sentences. Being exact in very little space.' },
+  blog:   { name: 'Blog / content hub',
+            use: 'Longer articles that explain something and also help people find the site through search.',
+            aud: 'People looking for an answer to a problem.',
+            skill: 'Explaining ideas clearly and supporting them with evidence. This is the channel closest to academic writing.' },
+  chat:   { name: 'Mobile chat',
+            use: 'Answering individual questions immediately, often with automated help.',
+            aud: 'One person, in the middle of a task and usually in a hurry.',
+            skill: 'Being short and clear, and correcting misunderstandings quickly.' },
+  ugc:    { name: 'User-generated content',
+            use: 'Content made by customers that the organization shares again.',
+            aud: 'Possible customers who do not trust advertising.',
+            skill: 'Choosing what is worth sharing, and writing the text around it.' }
+};
+function renderChannel(k) {
+  const c = CHANNELS[k];
+  document.getElementById('channel-out').innerHTML =
+    '<h3>' + c.name + '</h3>' +
+    '<p class="k">Primary use</p><p>' + c.use + '</p>' +
+    '<p class="k">Audience</p><p>' + c.aud + '</p>' +
+    '<p class="k">Writing skill it needs</p><p style="margin-bottom:0">' + c.skill + '</p>';
+}
+document.querySelectorAll('#chip-row .chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    document.querySelectorAll('#chip-row .chip').forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    renderChannel(ch.dataset.ch);
+  });
+});
+renderChannel('web');
+
+/* ── SKILLS AUDIT ── */
+const SKILLS = [
+  ['Digital communications (general)', 'core'],
+  ['Marketing', 'core'],
+  ['Digital marketing', 'core'],
+  ['Analytics', 'data'],
+  ['Search engine optimization (SEO)', 'tech'],
+  ['Public relations', 'core'],
+  ['Content creation', 'content'],
+  ['Newsletters', 'content'],
+  ['Journalism', 'content'],
+  ['HTML', 'tech']
+];
+function buildAudit() {
+  document.getElementById('audit-body').innerHTML = SKILLS.map((s, i) =>
+    '<tr><td>' + s[0] + '</td>' +
+    ['2','1','0'].map(v => '<td class="opt"><input type="radio" name="sk' + i + '" value="' + v + '"></td>').join('') +
+    '</tr>').join('');
+  document.getElementById('audit-out').innerHTML = '';
+}
+buildAudit();
+document.getElementById('audit-go').addEventListener('click', () => {
+  let total = 0, answered = 0, gaps = [], strong = [];
+  SKILLS.forEach((s, i) => {
+    const sel = document.querySelector('input[name="sk' + i + '"]:checked');
+    if (!sel) return;
+    answered++;
+    const v = parseInt(sel.value, 10);
+    total += v;
+    if (v === 0) gaps.push(s[0]);
+    if (v === 2) strong.push(s[0]);
+  });
+  const out = document.getElementById('audit-out');
+  if (answered < SKILLS.length) {
+    out.innerHTML = '<div class="callout warn"><p>Please rate all ten skills first. ' +
+      (SKILLS.length - answered) + ' still need an answer.</p></div>';
+    return;
+  }
+  const pct = Math.round((total / 20) * 100);
+  let verdict;
+  if (pct >= 75) verdict = 'You have covered a wide range. Your next step is to become an expert in one area, rather than adding more skills.';
+  else if (pct >= 40) verdict = 'You have a good base, but there are clear gaps. Choose two gaps that are close to your strengths and work on those first.';
+  else verdict = 'You are at an early stage. This is normal if you have not worked in the field yet. Use the list as a study plan.';
+  out.innerHTML =
+    '<div class="callout note"><p><strong>Coverage: ' + pct + '%</strong> (' + total + ' of 20 points)</p>' +
+    '<p>' + verdict + '</p>' +
+    (strong.length ? '<p><strong>You feel confident in:</strong> ' + strong.join(', ') + '</p>' : '') +
+    (gaps.length ? '<p style="margin-bottom:0"><strong>You have no experience yet in:</strong> ' + gaps.join(', ') + '</p>' : '') +
+    '</div>';
+});
+document.getElementById('audit-reset').addEventListener('click', buildAudit);
+
+/* ── PERSONAL QUALITIES SORTING ── */
+const SORT_ITEMS = [
+  { txt: 'Rewrote the campaign plan in two days when the client changed the target audience.',
+    ans: 'Flexibility',
+    why: 'This example shows a reaction to an unexpected change. Priorities change quickly in this field, so working well under new conditions is the quality being shown.' },
+  { txt: 'Paid for an analytics course and completed it while working full time.',
+    ans: 'Lifelong learning',
+    why: 'The field changes faster than any single qualification can cover, so evidence of continuing to study on your own counts for a lot.' },
+  { txt: 'Rewrote the annual report as one clear story instead of a list of separate departments.',
+    ans: 'Storytelling',
+    why: 'Digital communication is mostly about persuading people, and a good story is the main way to do that. Note that the change here is to the structure, not the decoration.' },
+  { txt: 'Interviewed twelve users before writing the new help pages.',
+    ans: 'Empathy',
+    why: 'This person tried to understand the audience before writing for them. Note that the evidence is an action, not a feeling.' },
+  { txt: 'Asked why fewer people opened the newsletter in March, and found that the sending time had changed.',
+    ans: 'Curiosity',
+    why: 'This person wanted to know why something happened. Powers puts it simply: "Being inquisitive will carry you a long way." In other words, keep asking questions.' }
+];
+const SORT_OPTS = ['Flexibility', 'Lifelong learning', 'Storytelling', 'Empathy', 'Curiosity'];
+function buildSort() {
+  document.getElementById('sort-zone').innerHTML = SORT_ITEMS.map((it, i) =>
+    '<div class="sort-item" data-i="' + i + '">' +
+      '<div class="txt">' + it.txt + '</div>' +
+      '<div class="sbtns">' + SORT_OPTS.map(o =>
+        '<button class="sbtn" data-o="' + o + '">' + o + '</button>').join('') + '</div>' +
+      '<div class="why"></div>' +
+    '</div>').join('');
+  document.querySelectorAll('.sort-item').forEach(item => {
+    const i = parseInt(item.dataset.i, 10);
+    item.querySelectorAll('.sbtn').forEach(b => {
+      b.addEventListener('click', () => {
+        if (item.dataset.done) return;
+        item.dataset.done = '1';
+        const correct = SORT_ITEMS[i].ans;
+        item.querySelectorAll('.sbtn').forEach(x => {
+          if (x.dataset.o === correct) x.classList.add('right');
+          else if (x === b) x.classList.add('wrongpick');
+        });
+        const why = item.querySelector('.why');
+        why.textContent = (b.dataset.o === correct ? '✓ ' : '✗ ' + correct + ' — ') + SORT_ITEMS[i].why;
+        why.classList.add('show');
+      });
+    });
+  });
+}
+buildSort();
+
+/* ── CAREER MATCHER ── */
+const MQ = [
+  { q: 'Which task would you prefer to spend a whole day on?',
+    a: [['Writing a plan that other people will follow', 'strategy'],
+        ['Making two computer systems work together', 'martech'],
+        ['Finding the pattern in a set of messy data', 'data'],
+        ['Replying to people in the organization\'s voice', 'social']] },
+  { q: 'A campaign does not perform well. What do you do first?',
+    a: [['Check whether the goals were clear from the start', 'strategy'],
+        ['Look at how it was delivered and measured', 'martech'],
+        ['Divide the audience into groups and compare them', 'email'],
+        ['Read what people actually said about it', 'social']] },
+  { q: 'Which sentence sounds most like you?',
+    a: [['I like a number I can defend', 'data'],
+        ['I like a system that is well built', 'martech'],
+        ['I like being found by the right reader', 'seo'],
+        ['I like knowing the audience personally', 'social']] },
+  { q: 'What kind of writing do you do best?',
+    a: [['Documents that help people work together', 'strategy'],
+        ['Short messages that people open', 'email'],
+        ['Content that answers a search question', 'seo'],
+        ['Reports that explain what the data shows', 'data']] }
+];
+const PATHS = {
+  strategy: ['Digital strategy', 'You think first about purpose and organization. Strategy roles suit people who can make other people\'s work fit together. These jobs usually come after a few years in a more practical role, so expect to start as a coordinator.'],
+  martech:  ['Marketing technology', 'You think in systems. This is the most technical of the six areas and the least crowded. Data-protection law is an important part of the job.'],
+  email:    ['Email marketing', 'You think about the individual reader. Email is less fashionable than social media, but it is easier to measure and demand for it is steady.'],
+  data:     ['Data-driven marketing', 'You want claims that you can defend. This path suits people who enjoy explaining exactly what a result shows and what it does not show.'],
+  seo:      ['Search engine optimization', 'You are interested in helping people find things. The rules change often, and AI search is changing them again now.'],
+  social:   ['Social media', 'You think about the audience first. The main skill is controlling tone, which is a language skill as much as a marketing one.']
+};
+function buildMatcher() {
+  document.getElementById('matcher').innerHTML = MQ.map((m, i) =>
+    '<div class="card"><p style="font-weight:700">' + (i + 1) + '. ' + m.q + '</p>' +
+    m.a.map((opt, j) =>
+      '<label style="display:block;margin-bottom:6px;cursor:pointer">' +
+      '<input type="radio" name="mq' + i + '" value="' + opt[1] + '"> ' + opt[0] + '</label>').join('') +
+    '</div>').join('');
+  document.getElementById('match-out').innerHTML = '';
+}
+buildMatcher();
+document.getElementById('match-go').addEventListener('click', () => {
+  const tally = {};
+  let answered = 0;
+  MQ.forEach((m, i) => {
+    const sel = document.querySelector('input[name="mq' + i + '"]:checked');
+    if (!sel) return;
+    answered++;
+    tally[sel.value] = (tally[sel.value] || 0) + 1;
+  });
+  const out = document.getElementById('match-out');
+  if (answered < MQ.length) {
+    out.innerHTML = '<div class="callout warn"><p>Please answer all four questions first.</p></div>';
+    return;
+  }
+  const top = Object.keys(tally).sort((a, b) => tally[b] - tally[a]);
+  const tied = top.filter(k => tally[k] === tally[top[0]]);
+  let html = '<div class="callout note"><p><strong>Closest fit: ' + PATHS[top[0]][0] + '</strong></p><p>' + PATHS[top[0]][1] + '</p>';
+  if (tied.length > 1) {
+    html += '<p><strong>Equal score with:</strong> ' + tied.slice(1).map(k => PATHS[k][0]).join(', ') +
+            '. An equal score is useful information, because these paths overlap in real jobs.</p>';
+  }
+  html += '<p style="margin-bottom:0"><em>Four questions cannot decide a career. Use the result to notice which answers were difficult to choose.</em></p></div>';
+  out.innerHTML = html;
+});
+document.getElementById('match-reset').addEventListener('click', buildMatcher);
+
+/* ── QUIZ ── */
+const QUIZ = [
+  { q: 'According to Doyle (2025), what is digital communication?',
+    o: ['Any communication that uses a digital device',
+        'All of an organization\'s online communication, across its digital channels',
+        'The technical maintenance of an organization\'s website',
+        'Marketing that happens only on social media'],
+    c: 1,
+    f: 'The definition covers organizations and all their channels: website, chat, blogs, social media and email, used to reach customers, employees and other groups.' },
+  { q: 'Why does Spotify Wrapped work so well?',
+    o: ['Spotify spends a large amount on advertising',
+        'Spotify has exclusive agreements with the biggest record companies',
+        'The content is personal, so users choose to share it themselves',
+        'Subscriptions are cheaper at the end of the year'],
+    c: 2,
+    f: 'The users share the content themselves. Because it is about them personally, Spotify reaches a very large audience without paying for advertising.' },
+  { q: 'Why did Cadbury\'s Worldwide Hide campaign work at that time?',
+    o: ['It offered the biggest discount in the company\'s history',
+        'It answered a temporary situation: families could not meet during the pandemic',
+        'It was the first campaign ever to use a map service',
+        'It replaced the real product with a digital one'],
+    c: 1,
+    f: 'The campaign answered a temporary situation rather than a permanent need, and a real chocolate egg was still delivered at the end.' },
+  { q: 'Which of these was in the top ten skills that employers asked for between 2020 and 2022?',
+    o: ['Video editing',
+        'Graphic design',
+        'Search engine optimization',
+        'Project management'],
+    c: 2,
+    f: 'SEO appears in the list together with digital communications, marketing, digital marketing, analytics, public relations, content creation, newsletters, journalism and HTML.' },
+  { q: 'According to Doyle (2025), what has changed in social media marketing?',
+    o: ['Audiences now expect better quality than television advertising',
+        'Text posts have almost completely replaced video',
+        'Videos made by users are simpler, so understanding the audience matters more than production quality',
+        'Community management is now completely automated'],
+    c: 2,
+    f: 'Because user videos are less polished, people in this field need to know their audience well and manage the community, rather than produce expensive video.' },
+  { q: 'What makes data-driven marketing different from the other paths?',
+    o: ['It involves no writing at all',
+        'It tests approaches, explains the results, and makes sure the work follows data-privacy rules',
+        'It works only with printed media',
+        'It focuses on designing company logos'],
+    c: 1,
+    f: 'These roles measure what a campaign actually achieved and make sure the strategy follows the rules on users\' data privacy.' },
+  { q: 'In a motivation letter, which sentence demonstrates flexibility most convincingly?',
+    o: ['I am a highly flexible and adaptable professional',
+        'Flexibility is one of my greatest strengths',
+        'I rewrote the campaign brief in two days when the client changed the target audience',
+        'I have always enjoyed working in fast-changing environments'],
+    c: 2,
+    f: 'Only the third sentence describes something the person actually did. The other three only state a quality, and the reader cannot check it.' }
+];
+let answeredCount = 0, score = 0;
+function buildQuiz() {
+  answeredCount = 0; score = 0;
+  document.getElementById('score-box').style.display = 'none';
+  document.getElementById('quiz-zone').innerHTML = QUIZ.map((item, i) =>
+    '<div class="q" data-i="' + i + '">' +
+      '<div class="stem">' + (i + 1) + '. ' + item.q + '</div>' +
+      item.o.map((o, j) => '<button class="opt-btn" data-j="' + j + '">' + o + '</button>').join('') +
+      '<div class="fb"></div>' +
+    '</div>').join('');
+  document.querySelectorAll('.q').forEach(qEl => {
+    const i = parseInt(qEl.dataset.i, 10);
+    qEl.querySelectorAll('.opt-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        if (qEl.dataset.done) return;
+        qEl.dataset.done = '1';
+        const j = parseInt(b.dataset.j, 10);
+        const ok = (j === QUIZ[i].c);
+        if (ok) score++;
+        answeredCount++;
+        qEl.querySelectorAll('.opt-btn').forEach(x => {
+          if (parseInt(x.dataset.j, 10) === QUIZ[i].c) x.classList.add('correct');
+          else if (x === b) x.classList.add('wrong');
+        });
+        const fb = qEl.querySelector('.fb');
+        fb.className = 'fb show callout ' + (ok ? 'ok' : 'bad');
+        fb.innerHTML = '<p style="margin-bottom:0">' + (ok ? '<strong>Correct.</strong> ' : '<strong>Not correct.</strong> ') + QUIZ[i].f + '</p>';
+        if (answeredCount === QUIZ.length) showScore();
+      });
+    });
+  });
+}
+function showScore() {
+  const box = document.getElementById('score-box');
+  box.style.display = 'block';
+  document.getElementById('score-n').textContent = score + ' / ' + QUIZ.length;
+  let msg;
+  if (score === QUIZ.length) msg = 'Full marks. You know the definition, the examples, the skills and the career paths.';
+  else if (score >= 5) msg = 'A good result. Look again at the questions you got wrong, then try once more.';
+  else if (score >= 3) msg = 'Halfway. Go back to tabs 2 and 4, where most of the detail is.';
+  else msg = 'Read tabs 1 to 4 again before you try a second time.';
+  document.getElementById('score-msg').textContent = msg;
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+buildQuiz();
+document.getElementById('quiz-reset').addEventListener('click', () => {
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

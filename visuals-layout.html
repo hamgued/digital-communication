@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Communication Skills: Visuals, Layout, Text Style</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lab-teal:        #069494;
+    --lab-teal-light:  #e6f7f7;
+    --lab-black:       #1a1a1a;
+    --lab-white:       #ffffff;
+    --lab-grey-mid:    #555555;
+    --lab-grey-light:  #f5f5f5;
+    --lab-grey-border: #e0e0e0;
+    --lab-footer-bg:   #1a1a1a;
+    --lab-footer-text: #cccccc;
+    --green:        #057a55;
+    --green-light:  #def7ec;
+    --red:          #dc2626;
+    --red-light:    #fee2e2;
+    --yellow:       #c27803;
+    --yellow-light: #fdf6b2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--lab-black);
+    background: var(--lab-grey-light);
+    line-height: 1.6;
+  }
+  a { color: var(--lab-teal); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 50; background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+  .header-inner { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .header-title { font-size: 0.875rem; font-weight: 700; }
+  .credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+
+  /* Hero */
+  .hero { background: var(--lab-teal); color: var(--lab-white); padding: 64px 24px; text-align: center; }
+  .hero h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; }
+  .hero p.sub { font-size: 1.05rem; max-width: 720px; margin: 0 auto 20px; color: rgba(255,255,255,0.9); }
+  .hero .credit { color: rgba(255,255,255,0.85); }
+  .hero .credit a { color: var(--lab-white); }
+
+  /* Tabs */
+  .tabs-bar { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+  .tabs-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-wrap: wrap; }
+  .tab-btn { font-family: inherit; font-size: 0.875rem; font-weight: 700; background: transparent; color: var(--lab-grey-mid); border: none; border-bottom: 3px solid transparent; padding: 16px 20px; cursor: pointer; }
+  .tab-btn:hover { color: var(--lab-black); }
+  .tab-btn.active { background: var(--lab-teal); color: var(--lab-white); border-bottom-color: var(--lab-teal); }
+
+  /* Panels */
+  .panel { display: none; padding: 48px 0 64px; }
+  .panel.active { display: block; }
+  .panel h2 { font-size: 1.75rem; margin-bottom: 8px; }
+  .panel .intro { color: var(--lab-grey-mid); margin-bottom: 32px; max-width: 780px; }
+
+  /* Rule blocks */
+  .rule { background: var(--lab-white); border: 1px solid var(--lab-grey-border); margin-bottom: 16px; }
+  .rule-head { display: flex; gap: 16px; padding: 24px; align-items: flex-start; }
+  .rule-num { flex-shrink: 0; width: 34px; height: 34px; background: var(--lab-teal); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .rule-text .rule-title { font-weight: 700; margin-bottom: 6px; }
+  .rule-text .rule-body { color: var(--lab-grey-mid); }
+  .exception { margin: 0 24px 24px; padding: 12px 16px; background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); font-size: 0.9rem; }
+  .exception strong { color: var(--lab-black); }
+
+  /* Demo */
+  .demo { margin: 0 24px 24px; border: 1px solid var(--lab-grey-border); }
+  .demo-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--lab-grey-light); border-bottom: 1px solid var(--lab-grey-border); flex-wrap: wrap; }
+  .demo-state { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .demo-state.avoid { color: var(--red); }
+  .demo-state.better { color: var(--green); }
+  .demo-toggle { font-family: inherit; font-size: 0.85rem; font-weight: 700; background: var(--lab-teal); color: #fff; border: none; padding: 9px 16px; cursor: pointer; }
+  .demo-toggle:hover { background: #047070; }
+  .demo-stage { padding: 24px; }
+  .spec-good { display: none; }
+  .demo.good .spec-bad { display: none; }
+  .demo.good .spec-good { display: block; }
+  .chip { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; margin-bottom: 12px; }
+  .chip.bad { background: var(--red-light); color: var(--red); }
+  .chip.good { background: var(--green-light); color: var(--green); }
+
+  /* Specimen helpers (illustrative only — not part of tool chrome) */
+  .doc { border: 1px solid var(--lab-grey-border); padding: 20px; background: #fff; }
+  .low-contrast { color: #d3d3d3; }
+  .ok-contrast { color: var(--lab-black); }
+  .bright-bg { background: #ff2d55; color: #ffd6df; padding: 20px; }
+  .cta { display: inline-block; background: #ff2d55; color: #fff; font-weight: 700; padding: 10px 18px; margin-top: 8px; }
+  .photo { position: relative; height: 150px; overflow: hidden; }
+  .photo svg { display: block; width: 100%; height: 100%; }
+  .photo .overlay { position: absolute; inset: 0; padding: 16px; }
+  .photo .overlay.body { font-size: 0.85rem; color: #f0f0f0; }
+  .photo .overlay.caption { display: flex; align-items: flex-end; }
+  .photo .overlay.caption span { font-size: 1.6rem; font-weight: 700; color: #fff; }
+  .gap-bad .name { margin-bottom: 4px; } .gap-bad .title { margin-bottom: 40px; }
+  .gap-good .name { margin-bottom: 16px; } .gap-good .title { margin-bottom: 16px; }
+  .specdoc .name { font-size: 0.8rem; color: var(--lab-grey-mid); }
+  .specdoc .title { font-size: 1.3rem; font-weight: 700; }
+  .specdoc .bod { font-size: 0.9rem; color: var(--lab-grey-mid); }
+  .justify-bad { text-align: justify; max-width: 260px; }
+  .justify-good { text-align: left; max-width: 260px; }
+  .centre-bad { text-align: center; }
+  .centre-good .lead { text-align: center; max-width: 60%; margin: 0 auto 14px; font-weight: 500; }
+  .centre-good .body { text-align: left; }
+  .wall { color: var(--lab-grey-mid); font-size: 0.9rem; }
+  .chunked h4 { font-size: 0.95rem; margin: 14px 0 4px; }
+  .chunked h4:first-child { margin-top: 0; }
+  .chunked p { color: var(--lab-grey-mid); font-size: 0.9rem; }
+  .over-styled { font-weight: 700; font-style: italic; text-decoration: underline; text-transform: uppercase; font-size: 0.9rem; }
+  .clean-body { font-size: 0.95rem; }
+  .colourful { font-size: 1.1rem; }
+  .colourful .a { color: #ff2d55; } .colourful .b { color: #16c60c; } .colourful .c { color: #0aa3ff; }
+  .colourful .outline { color: transparent; -webkit-text-stroke: 1px var(--lab-black); }
+  .track-bad { letter-spacing: 4px; line-height: 1.1; font-size: 0.95rem; }
+  .track-good { letter-spacing: 4px; line-height: 2; font-size: 0.95rem; }
+
+  /* Quiz */
+  .quiz-card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; }
+  .quiz-q { font-weight: 700; margin-bottom: 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option { text-align: left; font-family: inherit; font-size: 0.95rem; background: #fff; border: 1px solid var(--lab-grey-border); padding: 14px 16px; cursor: pointer; }
+  .option:hover { border-color: var(--lab-teal); }
+  .option.correct { background: var(--green-light); border-left: 4px solid var(--green); }
+  .option.wrong { background: var(--red-light); border-left: 4px solid var(--red); }
+  .feedback { display: none; margin-top: 18px; padding: 16px; background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); font-size: 0.95rem; }
+  .feedback.show { display: block; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+  .progress { font-size: 0.875rem; color: var(--lab-grey-mid); }
+  .score-box { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); padding: 24px; text-align: center; }
+  .btn { font-family: inherit; font-size: 0.875rem; font-weight: 700; background: var(--lab-teal); color: #fff; border: none; padding: 10px 20px; cursor: pointer; }
+  .btn:hover { background: #047070; }
+
+  /* Sources */
+  .src-list { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; }
+  .src-list li { margin-bottom: 14px; list-style: none; padding-left: 18px; position: relative; }
+  .src-list li::before { content: "—"; position: absolute; left: 0; color: var(--lab-teal); }
+
+  /* Callout */
+  .callout { background: var(--lab-white); border-left: 4px solid var(--lab-teal); padding: 24px; margin-bottom: 20px; }
+  .callout p { margin-bottom: 12px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; text-align: center; font-size: 0.875rem; }
+  footer a { color: var(--lab-white); }
+
+  @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .panel { padding: 32px 0 40px; } }
+  @media (max-width: 480px) { .hero { padding: 40px 20px; } .rule-head { flex-direction: column; gap: 10px; } }
+
+/* ── SITE NAV (links the three pages) ── */
+.site-nav { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
+.site-nav a:hover { color: var(--lab-black); }
+.site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a href="index.html">Digital Communication Skills</a>
+    <a href="plain-english.html">Plain English</a>
+    <a href="visuals-layout.html" class="current">Visuals and Layout</a>
+    <a href="digital-communication.html">Digital Communication</a>
+  </div>
+</nav>
+
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">Digital Communication Skills</div>
+    <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+      (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Visuals, Layout &amp; Text Style</h1>
+  <p class="sub">Practical rules for making digital documents clear and readable — with live "avoid vs better" specimens you can toggle. Part of Writing for Digital Media.</p>
+  <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a>)</div>
+</section>
+
+<nav class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="write">Write to Communicate</button>
+    <button class="tab-btn" data-tab="visuals">Visuals</button>
+    <button class="tab-btn" data-tab="layout">Layout</button>
+    <button class="tab-btn" data-tab="text">Text Style</button>
+    <button class="tab-btn" data-tab="check">Check Yourself</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- WRITE TO COMMUNICATE -->
+  <section class="panel active" id="write">
+    <h2>Write to communicate</h2>
+    <p class="intro">Everything else on this page serves one goal: getting an idea across clearly. Sort the writing first, then make it look right.</p>
+    <div class="callout">
+      <p>Your text should aim to communicate an idea clearly. If you're struggling, start by writing out — plainly and honestly — everything you want to say. Once it's all down, improve it: make it more concise, explain where explanation is needed, and add or adjust adjectives to set the tone of voice you want.</p>
+      <p>Complicated, haughty words and phrases will not make your content better. Put the effort into the content and the ideas you want to communicate, and the text will follow.</p>
+    </div>
+    <div class="exception"><strong>How to use this guide:</strong> the next three tabs cover visuals, layout, and text style. Each rule has a short explanation; many include a live specimen — click <em>Show better version</em> to switch between the version to avoid and the better one.</div>
+  </section>
+
+  <!-- VISUALS -->
+  <section class="panel" id="visuals">
+    <h2>1. Visuals</h2>
+    <p class="intro">A visual is a form of communication. Every visual choice should make the message clearer — never harder to read.</p>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">1</div><div class="rule-text">
+        <div class="rule-title">Use visuals to help communication</div>
+        <div class="rule-body">Make the text easier to read, draw attention to critical points, or add visual aids to complicated topics. "I like how it looks" is not a reason for a visual choice. A visual should never make reading harder.</div>
+      </div></div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">2</div><div class="rule-text">
+        <div class="rule-title">No text over photos</div>
+        <div class="rule-body">Body text laid over a photo is hard to read. Keep text off images and place it on a plain background instead.</div>
+      </div></div>
+      <div class="exception"><strong>Exception:</strong> professionals use it in highly visual material like ads and presentations — but only with very short text, ideally a few words in a very large font.</div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid</span>
+            <div class="photo">
+              <svg viewBox="0 0 400 150" preserveAspectRatio="none"><rect width="400" height="150" fill="#5b7fa6"/><rect x="0" y="0" width="120" height="150" fill="#7a99bd"/><rect x="240" y="20" width="160" height="130" fill="#3f5f82"/><circle cx="320" cy="50" r="40" fill="#cdd9e8"/><rect x="40" y="90" width="180" height="60" fill="#9db3cd"/></svg>
+              <div class="overlay body">Our programme supports students throughout their studies with mentoring, workshops, and feedback sessions that run across the full academic year, helping everyone reach their goals.</div>
+            </div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better</span>
+            <div class="photo">
+              <svg viewBox="0 0 400 150" preserveAspectRatio="none"><rect width="400" height="150" fill="#5b7fa6"/><rect x="0" y="0" width="120" height="150" fill="#7a99bd"/><rect x="240" y="20" width="160" height="130" fill="#3f5f82"/><circle cx="320" cy="50" r="40" fill="#cdd9e8"/><rect x="40" y="90" width="180" height="60" fill="#9db3cd"/></svg>
+              <div class="overlay caption"><span>Support that lasts</span></div>
+            </div>
+            <div class="doc" style="border-top:none;">
+              <p class="bod" style="font-size:0.9rem;color:var(--lab-grey-mid);">Our programme supports students throughout their studies with mentoring, workshops, and feedback sessions across the full academic year. <em>(Body text sits on a plain background; the photo carries only a short, large caption.)</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">3</div><div class="rule-text">
+        <div class="rule-title">No brightly coloured backgrounds or text frames</div>
+        <div class="rule-body">Bright page backgrounds and frames make reading harder. Save a strong colour for drawing attention to a single point — for example, a call to action (CTA).</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid</span>
+            <div class="bright-bg"><p>Registration for the spring workshops is now open. Places are limited, so sign up early to secure your spot in the sessions that interest you most.</p></div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better</span>
+            <div class="doc">
+              <p class="bod">Registration for the spring workshops is now open. Places are limited, so sign up early to secure your spot.</p>
+              <a class="cta">Register now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">4</div><div class="rule-text">
+        <div class="rule-title">Space elements evenly</div>
+        <div class="rule-body">All elements on the page should be evenly spread. If your name sits above a title and the body sits below it, the gap between name and title should match the gap between title and body.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid (uneven gaps)</span>
+            <div class="doc specdoc gap-bad">
+              <div class="name">Hamid Guedra</div>
+              <div class="title">A Short Report on Web Readability</div>
+              <div class="bod">Readers scan before they read. This report sets out a few practical rules…</div>
+            </div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better (equal gaps)</span>
+            <div class="doc specdoc gap-good">
+              <div class="name">Hamid Guedra</div>
+              <div class="title">A Short Report on Web Readability</div>
+              <div class="bod">Readers scan before they read. This report sets out a few practical rules…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">5</div><div class="rule-text">
+        <div class="rule-title">Keep enough contrast</div>
+        <div class="rule-body">Font colour and background colour need enough contrast. No contrast means hard to read.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid (low contrast)</span>
+            <div class="doc"><p class="low-contrast">Light grey text on a white background looks delicate, but most readers will strain to make it out — and many simply won't bother.</p></div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better (clear contrast)</span>
+            <div class="doc"><p class="ok-contrast">Dark text on a white background is effortless to read. When in doubt, increase the contrast rather than reduce it.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <section class="panel" id="layout">
+    <h2>2. Layout</h2>
+    <p class="intro">A clean layout is aligned, evenly spaced, and cohesive. Keep it simple, and only add an element if you know how to use it.</p>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">1</div><div class="rule-text">
+        <div class="rule-title">Plan the layout</div>
+        <div class="rule-body">Everything should be aligned, evenly spaced, and cohesive. Keep it simple and add elements only when you know how to use them well.</div>
+      </div></div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">2</div><div class="rule-text">
+        <div class="rule-title">Consider your page format</div>
+        <div class="rule-body">There's more than the standard one-column A4. If the reader will use a laptop, try a horizontal format such as 5:4 or 16:9. If they'll use a phone, try a mobile page format.</div>
+      </div></div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">3</div><div class="rule-text">
+        <div class="rule-title">No justified columns</div>
+        <div class="rule-body">Justified text creates uneven word spacing that's hard to manage, and it usually forces hyphenation. Use left-aligned text instead.</div>
+      </div></div>
+      <div class="exception"><strong>Exception:</strong> professionals use justification to create a harmonious layout when filling a large area with text only — for example, newspaper columns.</div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid (justified — note the gaps)</span>
+            <p class="justify-bad">Justified narrow columns often produce wide, irregular gaps between words, sometimes called rivers, which pull the eye downward and make reading slower and more tiring.</p>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better (left-aligned)</span>
+            <p class="justify-good">Left-aligned text keeps the word spacing even. The right edge is ragged, but the lines are easy to follow and nothing needs hyphenating.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">4</div><div class="rule-text">
+        <div class="rule-title">Keep centred columns short and narrow</div>
+        <div class="rule-body">Centre-aligned text is best for intros and leads — keep it short and narrow (e.g. up to about 70% of the page width). Don't centre full-width text that runs for several paragraphs.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid (centred body)</span>
+            <div class="doc centre-bad">
+              <p class="bod">This whole passage is centre-aligned and runs full width across several lines. Each line starts in a different place, so the eye has to hunt for the beginning of every new line, which slows reading down and quickly becomes tiring for the reader.</p>
+            </div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better (narrow lead, left-aligned body)</span>
+            <div class="doc centre-good">
+              <p class="bod lead">A short, centred lead introduces the topic.</p>
+              <p class="bod body">The body text below it is left-aligned, so every line starts in the same place and the reader can move through it easily, paragraph after paragraph, without losing the line.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">5</div><div class="rule-text">
+        <div class="rule-title">Start a new paragraph for each new topic</div>
+        <div class="rule-body">When the topic changes, start a new paragraph. And don't be shy about subheadings — pick one word (up to three) that captures the paragraph and put it in bold above the text.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid (one block, two topics)</span>
+            <div class="doc"><p class="wall">I believe my communication skills are adequate, but they could certainly be improved. When I was at school, I studied writing but have since been avoiding the whole practice.</p></div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better (split + subheadings)</span>
+            <div class="doc chunked">
+              <h4>Now</h4>
+              <p>I believe my communication skills are adequate, but they could certainly be improved.</p>
+              <h4>Background</h4>
+              <p>When I was at school, I studied writing, but I've avoided the practice ever since.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXT STYLE -->
+  <section class="panel" id="text">
+    <h2>3. Text style</h2>
+    <p class="intro">The body text has one job: to be as easy to read as possible. Reserve any styling for emphasis.</p>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">1</div><div class="rule-text">
+        <div class="rule-title">No colourful fonts (and no outline-only fonts)</div>
+        <div class="rule-body">Colourful fonts are hard to read and often send mixed messages; outline-only fonts are hard to read too. Very dark colours on a white or light background are fine.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid</span>
+            <div class="doc"><p class="colourful"><span class="a">Colourful</span> <span class="b">fonts</span> <span class="c">compete</span> for attention, and an <span class="outline">outline</span> word almost disappears.</p></div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better</span>
+            <div class="doc"><p class="ok-contrast" style="font-size:1.1rem;">Dark, solid text on a light background reads cleanly and keeps the focus on the words.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">2</div><div class="rule-text">
+        <div class="rule-title">Don't style the whole body</div>
+        <div class="rule-body">No bold, italic, underlined, or all-caps body text. Keep the body plain and easy to read — save those styles for emphasising a critical word or a short sentence.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid (everything emphasised)</span>
+            <div class="doc"><p class="over-styled">When everything is bold, italic, underlined and shouting at once, nothing stands out and the reader has nowhere to rest.</p></div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better (plain body, one emphasis)</span>
+            <div class="doc"><p class="clean-body">Plain body text gives the reader a calm baseline, so a single <strong>emphasised</strong> word actually draws the eye.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">3</div><div class="rule-text">
+        <div class="rule-title">Choose readable fonts</div>
+        <div class="rule-body">Your fonts should always be easy to read — no fancy script fonts, even for titles.</div>
+      </div></div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">4</div><div class="rule-text">
+        <div class="rule-title">Match leading to tracking</div>
+        <div class="rule-body">If your text has high tracking (large horizontal space between letters), the leading (vertical space between lines) should be high too, or the lines feel cramped.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad">
+            <span class="chip bad">Avoid (wide tracking, tight leading)</span>
+            <div class="doc"><p class="track-bad">Wide letter spacing with tight lines makes the rows crowd together, so the eye loses its place jumping from one line to the next.</p></div>
+          </div>
+          <div class="spec spec-good">
+            <span class="chip good">Better (wide tracking, generous leading)</span>
+            <div class="doc"><p class="track-good">Wide letter spacing with generous line height gives each row room to breathe, and the text stays comfortable to read.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-head"><div class="rule-num">5</div><div class="rule-text">
+        <div class="rule-title">Go easy on exclamation marks</div>
+        <div class="rule-body">An exclamation mark is probably unnecessary. The test: shout the sentence out loud. Did it feel right? If not, drop the mark.</div>
+      </div></div>
+      <div class="demo" data-demo>
+        <div class="demo-bar"><span class="demo-state avoid">Showing: Avoid</span><button class="demo-toggle">Show better version</button></div>
+        <div class="demo-stage">
+          <div class="spec spec-bad"><span class="chip bad">Avoid</span><div class="doc"><p class="clean-body">"I believe my communication skills are adequate!"</p></div></div>
+          <div class="spec spec-good"><span class="chip good">Better</span><div class="doc"><p class="clean-body">"I believe my communication skills are adequate."</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK YOURSELF -->
+  <section class="panel" id="check">
+    <h2>Check yourself</h2>
+    <p class="intro">Eight quick questions across visuals, layout, and text style.</p>
+    <div id="quiz-host"></div>
+  </section>
+
+  <!-- SOURCES removed -->
+
+</main>
+
+<footer>
+  <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    — Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+  <p>Created with Claude Opus 5 and Fable 5.1.</p>
+</footer>
+
+<script>
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  // Demo toggles
+  document.querySelectorAll('[data-demo]').forEach(demo => {
+    const btn = demo.querySelector('.demo-toggle');
+    const state = demo.querySelector('.demo-state');
+    btn.addEventListener('click', () => {
+      const good = demo.classList.toggle('good');
+      btn.textContent = good ? 'Show version to avoid' : 'Show better version';
+      state.textContent = good ? 'Showing: Better' : 'Showing: Avoid';
+      state.className = 'demo-state ' + (good ? 'better' : 'avoid');
+    });
+  });
+
+  // Quiz
+  const questions = [
+    { q: "What is the only good reason to add a visual?", opts: ["It looks nice","It makes the message clearer or easier to read","It fills empty space","It looks professional"], answer: 1, explain: "A visual is communication. \u201CI like how it looks\u201D isn't a reason \u2014 it should make reading easier, never harder." },
+    { q: "Body text laid over a photo is\u2026", opts: ["Always fine","Best for long passages","To be avoided; pros use it only with very short, large text","Only a problem on phones"], answer: 2, explain: "Keep body text off photos. Professionals use text on images only for a few words in a very large font." },
+    { q: "A brightly coloured background is best reserved for\u2026", opts: ["Whole pages","Body text","A single point, such as a CTA","Footnotes"], answer: 2, explain: "Bright colour makes reading harder, so save it to draw attention to one point \u2014 e.g. a call to action." },
+    { q: "Justified columns are acceptable when\u2026", opts: ["Never","Always","A professional fills a large text-only area, e.g. newspaper columns","On mobile only"], answer: 2, explain: "Justification creates awkward gaps and forces hyphenation. Pros use it for harmonious large text blocks like newspapers." },
+    { q: "Centre-aligned columns work best when they are\u2026", opts: ["Full width with several paragraphs","Short and narrow, for intros and leads","Used for all body text","Justified"], answer: 1, explain: "Keep centred text short and narrow (up to ~70% width). Don't centre full-width text that runs for paragraphs." },
+    { q: "Which body-text styling is acceptable?", opts: ["Bold throughout","Italic throughout","Plain text, with emphasis saved for key words","ALL CAPS"], answer: 2, explain: "The body should be as easy to read as possible. Reserve bold, italic, underline, and caps for emphasising a critical word or short sentence." },
+    { q: "If your text has high tracking, the leading should be\u2026", opts: ["Low","Also high","Zero","It doesn't matter"], answer: 1, explain: "Wide letter spacing needs generous line height to match, or the rows feel cramped." },
+    { q: "The rule of thumb for exclamation marks is\u2026", opts: ["Use them freely","Probably unnecessary \u2014 apply the \u2018shout test\u2019","One per sentence","Only in titles"], answer: 1, explain: "Shout the sentence aloud. If it doesn't feel right, the exclamation mark is probably unnecessary." }
+  ];
+
+  let qIndex = 0, score = 0, answered = false;
+  const host = document.getElementById('quiz-host');
+
+  function renderQuestion() {
+    answered = false;
+    const item = questions[qIndex];
+    host.innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-q">${item.q}</div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="quiz-nav">
+          <span class="progress">Question ${qIndex + 1} of ${questions.length} \u2014 Score: ${score}</span>
+          <button class="btn" id="next" style="display:none;">${qIndex === questions.length - 1 ? 'See results' : 'Next'}</button>
+        </div>
+      </div>`;
+    const opts = document.getElementById('options');
+    item.opts.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'option'; b.textContent = text;
+      b.addEventListener('click', () => selectOption(i, b));
+      opts.appendChild(b);
+    });
+  }
+
+  function selectOption(i, btn) {
+    if (answered) return;
+    answered = true;
+    const item = questions[qIndex];
+    document.querySelectorAll('.option').forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === item.answer) b.classList.add('correct');
+    });
+    const fb = document.getElementById('feedback');
+    if (i === item.answer) { score++; fb.innerHTML = '<strong>Correct.</strong> ' + item.explain; }
+    else { btn.classList.add('wrong'); fb.innerHTML = '<strong>Not quite.</strong> ' + item.explain; }
+    fb.classList.add('show');
+    document.querySelector('.progress').textContent = `Question ${qIndex + 1} of ${questions.length} \u2014 Score: ${score}`;
+    document.getElementById('next').style.display = 'inline-block';
+  }
+
+  function showResults() {
+    host.innerHTML = `
+      <div class="score-box">
+        <h3>You scored ${score} / ${questions.length}</h3>
+        <p style="margin-bottom:18px;">${score === questions.length ? 'Full marks \u2014 these rules are second nature to you.' : 'Revisit the tabs and try again to sharpen up.'}</p>
+        <button class="btn" id="restart">Try again</button>
+      </div>`;
+    document.getElementById('restart').addEventListener('click', () => { qIndex = 0; score = 0; renderQuestion(); });
+  }
+
+  host.addEventListener('click', e => {
+    if (e.target.id === 'next') {
+      if (qIndex === questions.length - 1) showResults();
+      else { qIndex++; renderQuestion(); }
+    }
+  });
+
+  renderQuestion();
+</script>
+</body>
+</html>

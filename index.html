@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Communication Skills — LAB Language Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lab-teal:        #069494;
+  --lab-teal-light:  #e6f7f7;
+  --lab-black:       #1a1a1a;
+  --lab-white:       #ffffff;
+  --lab-grey-mid:    #555555;
+  --lab-grey-light:  #f5f5f5;
+  --lab-grey-border: #e0e0e0;
+  --lab-footer-bg:   #1a1a1a;
+  --lab-footer-text: #cccccc;
+}
+
+body {
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--lab-black);
+  background: var(--lab-grey-light);
+}
+a { color: var(--lab-teal); }
+a:hover { text-decoration: none; }
+
+.site-header { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); padding: 14px 24px; }
+.site-header .inner { max-width: 1200px; margin: 0 auto; }
+.site-header .course { font-size: 0.875rem; font-weight: 700; }
+.site-header .credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+
+.hero { background: var(--lab-teal); color: var(--lab-white); padding: 64px 24px; text-align: center; }
+.hero h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 14px; }
+.hero p.lede { max-width: 720px; margin: 0 auto 20px; font-size: 1.0625rem; }
+.hero .credit { font-size: 0.875rem; color: var(--lab-white); }
+.hero .credit a { color: var(--lab-white); }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 64px 24px 80px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+a.card {
+  display: block; background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+  border-top: 4px solid var(--lab-teal); padding: 24px; color: var(--lab-black); text-decoration: none;
+}
+a.card:hover { border-color: var(--lab-teal); }
+a.card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+a.card p { color: var(--lab-grey-mid); margin-bottom: 16px; }
+a.card .go { font-size: 0.875rem; font-weight: 700; color: var(--lab-teal); }
+
+footer.site-footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; font-size: 0.875rem; }
+footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
+footer.site-footer a { color: var(--lab-white); }
+footer.site-footer p { margin-bottom: 8px; }
+
+@media (max-width: 768px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .container { padding: 40px 20px 60px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 1.875rem; }
+}
+
+/* ── SITE NAV (links the three pages) ── */
+.site-nav { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
+.site-nav a:hover { color: var(--lab-black); }
+.site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a href="index.html" class="current">Digital Communication Skills</a>
+    <a href="plain-english.html">Plain English</a>
+    <a href="visuals-layout.html">Visuals and Layout</a>
+    <a href="digital-communication.html">Digital Communication</a>
+  </div>
+</nav>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="course">Digital Communication Skills</div>
+    <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Digital Communication Skills</h1>
+  <p class="lede">Three study tools on writing clearly, designing readable documents and understanding the field.</p>
+  <div class="credit">
+    Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a>)
+  </div>
+</section>
+
+<main class="container">
+  <div class="grid-3">
+    <a class="card" href="plain-english.html">
+      <h2>Plain English</h2>
+      <p>Seven ways to make your writing clearer, with tools and exercises to practise each one.</p>
+      <span class="go">Open Plain English &rarr;</span>
+    </a>
+    <a class="card" href="visuals-layout.html">
+      <h2>Visuals and Layout</h2>
+      <p>Practical rules for making digital documents clear and readable, with "avoid" and "better" examples you can switch between.</p>
+      <span class="go">Open Visuals and Layout &rarr;</span>
+    </a>
+    <a class="card" href="digital-communication.html">
+      <h2>Digital Communication</h2>
+      <p>What the field is, which skills employers ask for, and where the careers are.</p>
+      <span class="go">Open Digital Communication &rarr;</span>
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
+       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+    <p>Created with Claude Fable 5.2.</p>
+  </div>
+</footer>
+
+</body>
+</html>

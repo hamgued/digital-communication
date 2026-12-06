@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plain English Explorer — LAB Language Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lab-teal:        #069494;
+  --lab-teal-light:  #e6f7f7;
+  --lab-black:       #1a1a1a;
+  --lab-white:       #ffffff;
+  --lab-grey-mid:    #555555;
+  --lab-grey-light:  #f5f5f5;
+  --lab-grey-border: #e0e0e0;
+  --lab-footer-bg:   #1a1a1a;
+  --lab-footer-text: #cccccc;
+  --green:        #057a55;
+  --green-light:  #def7ec;
+  --red:          #dc2626;
+  --red-light:    #fee2e2;
+  --yellow:       #c27803;
+  --yellow-light: #fdf6b2;
+  --purple:       #7c3aed;
+  --purple-light: #ede9fe;
+}
+
+body {
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--lab-black);
+  background: var(--lab-grey-light);
+}
+
+a { color: var(--lab-teal); }
+a:hover { text-decoration: none; }
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--lab-white);
+  border-bottom: 1px solid var(--lab-grey-border);
+  padding: 14px 24px;
+  position: sticky; top: 0; z-index: 100;
+}
+.site-header .inner { max-width: 1200px; margin: 0 auto; }
+.site-header .course { font-size: 0.875rem; font-weight: 700; }
+.site-header .credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--lab-teal);
+  color: var(--lab-white);
+  padding: 64px 24px;
+  text-align: center;
+}
+.hero h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 14px; }
+.hero p.lede { max-width: 720px; margin: 0 auto 20px; font-size: 1.0625rem; }
+.hero .credit { font-size: 0.875rem; color: var(--lab-white); }
+.hero .credit a { color: var(--lab-white); }
+
+/* ── TAB BAR ── */
+.tabs-bar {
+  background: var(--lab-white);
+  border-bottom: 1px solid var(--lab-grey-border);
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: 51px; z-index: 99;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: inherit; font-size: 0.875rem; font-weight: 700;
+  padding: 16px 20px; border: none; background: transparent;
+  color: var(--lab-grey-mid); cursor: pointer; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--lab-black); }
+.tab-btn.active { background: var(--lab-teal); color: var(--lab-white); }
+
+/* ── PANELS ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 64px 24px 80px; }
+.narrow { max-width: 820px; }
+
+h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 12px; }
+h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+p { margin-bottom: 14px; }
+.section-label {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--lab-grey-mid);
+  border-bottom: 1px solid var(--lab-grey-border);
+  padding-bottom: 8px; margin: 44px 0 18px;
+}
+.lead { color: var(--lab-grey-mid); margin-bottom: 24px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+  padding: 24px; margin-bottom: 16px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+/* ── CALLOUTS ── */
+.callout { padding: 16px 20px; margin: 20px 0; font-size: 0.9375rem; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.note  { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); }
+.callout.warn  { background: var(--yellow-light);   border-left: 4px solid var(--yellow); }
+.callout.ok    { background: var(--green-light);    border-left: 4px solid var(--green); }
+.callout.bad   { background: var(--red-light);      border-left: 4px solid var(--red); }
+
+/* ── BEFORE / AFTER ── */
+.ba { background: var(--lab-white); border: 1px solid var(--lab-grey-border); margin-bottom: 12px; }
+.ba .row { padding: 14px 18px; display: flex; gap: 14px; align-items: flex-start; }
+.ba .row + .row { border-top: 1px solid var(--lab-grey-border); }
+.ba .lbl {
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 9px; color: var(--lab-white); white-space: nowrap; margin-top: 3px;
+}
+.ba .lbl.before { background: var(--lab-grey-mid); }
+.ba .lbl.after  { background: var(--green); }
+.ba .sent { font-size: 0.9375rem; }
+.ba .row.after-row { background: var(--green-light); }
+
+/* ── ACCORDION ── */
+details.acc { background: var(--lab-white); border: 1px solid var(--lab-grey-border); margin-bottom: 10px; }
+details.acc summary {
+  padding: 16px 20px; font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 12px;
+}
+details.acc summary::-webkit-details-marker { display: none; }
+details.acc summary::after { content: '+'; margin-left: auto; font-weight: 700; color: var(--lab-teal); }
+details.acc[open] summary::after { content: '–'; }
+details.acc summary:hover { background: var(--lab-grey-light); }
+.acc-body { padding: 0 20px 20px; border-top: 1px solid var(--lab-grey-border); }
+.acc-body p:first-child { margin-top: 16px; }
+.tag {
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 9px; color: var(--lab-white); background: var(--lab-teal);
+}
+.tag.grey { background: var(--lab-grey-mid); }
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: inherit; font-size: 0.9375rem; font-weight: 700;
+  padding: 12px 24px; border: 1px solid var(--lab-teal);
+  background: var(--lab-teal); color: var(--lab-white); cursor: pointer;
+}
+.btn:hover { background: var(--lab-black); border-color: var(--lab-black); }
+.btn.ghost { background: transparent; color: var(--lab-teal); }
+.btn.ghost:hover { background: var(--lab-teal); color: var(--lab-white); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* ── TEXT CHECKER ── */
+textarea.checker {
+  width: 100%; min-height: 170px; font-family: inherit; font-size: 0.9375rem;
+  padding: 16px; border: 1px solid var(--lab-grey-border); background: var(--lab-white);
+  color: var(--lab-black); line-height: 1.6; resize: vertical;
+}
+textarea.checker:focus { outline: 2px solid var(--lab-teal); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+.stat { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 16px; text-align: center; }
+.stat .n { font-size: 1.75rem; font-weight: 700; color: var(--lab-teal); line-height: 1.2; }
+.stat .n.over { color: var(--red); }
+.stat .n.near { color: var(--yellow); }
+.stat .l { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--lab-grey-mid); }
+.long-list { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 20px; }
+.long-list .item { padding: 10px 0; border-bottom: 1px solid var(--lab-grey-border); font-size: 0.9375rem; }
+.long-list .item:last-child { border-bottom: none; }
+.long-list .cnt { font-weight: 700; color: var(--red); }
+
+/* ── WORD LIST ── */
+input.filter {
+  width: 100%; font-family: inherit; font-size: 0.9375rem; padding: 12px 16px;
+  border: 1px solid var(--lab-grey-border); background: var(--lab-white); color: var(--lab-black);
+}
+input.filter:focus { outline: 2px solid var(--lab-teal); }
+table.words { width: 100%; border-collapse: collapse; background: var(--lab-white); border: 1px solid var(--lab-grey-border); border-top: none; }
+table.words td { padding: 10px 16px; border-bottom: 1px solid var(--lab-grey-border); font-size: 0.9375rem; }
+table.words tr:last-child td { border-bottom: none; }
+table.words td.avoid { color: var(--lab-grey-mid); text-decoration: line-through; width: 45%; }
+table.words td.use { font-weight: 700; }
+.no-hits { padding: 16px; background: var(--lab-white); border: 1px solid var(--lab-grey-border); border-top: none; font-size: 0.9375rem; color: var(--lab-grey-mid); }
+
+/* ── SORTING / CHOICE EXERCISES ── */
+.ex-item { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 16px 20px; margin-bottom: 10px; }
+.ex-item .txt { margin-bottom: 12px; font-size: 0.9375rem; }
+.ex-item .sbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.sbtn {
+  font-family: inherit; font-size: 0.8125rem; font-weight: 700;
+  padding: 8px 16px; border: 1px solid var(--lab-grey-border);
+  background: var(--lab-white); cursor: pointer; color: var(--lab-black);
+}
+.sbtn:hover { border-color: var(--lab-teal); }
+.sbtn.right { background: var(--green-light); border-color: var(--green); }
+.sbtn.wrongpick { background: var(--red-light); border-color: var(--red); }
+.ex-item .why { display: none; margin-top: 12px; font-size: 0.875rem; color: var(--lab-grey-mid); }
+.ex-item .why.show { display: block; }
+
+/* ── CHECKLIST ── */
+.check-item {
+  background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+  padding: 14px 18px; margin-bottom: 8px; display: flex; gap: 14px; align-items: flex-start;
+  cursor: pointer; font-size: 0.9375rem;
+}
+.check-item.done { background: var(--green-light); border-color: var(--green); }
+.check-item input { margin-top: 5px; }
+.check-bar { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 16px 20px; margin-bottom: 16px; font-weight: 700; }
+
+/* ── QUIZ ── */
+.q { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 16px; }
+.q .stem { font-weight: 700; margin-bottom: 14px; }
+.opt-btn {
+  display: block; width: 100%; text-align: left; font-family: inherit; font-size: 0.9375rem;
+  padding: 12px 16px; margin-bottom: 8px; cursor: pointer;
+  background: var(--lab-white); border: 1px solid var(--lab-grey-border); color: var(--lab-black);
+}
+.opt-btn:hover { border-color: var(--lab-teal); }
+.opt-btn.correct { background: var(--green-light); border-left: 4px solid var(--green); }
+.opt-btn.wrong   { background: var(--red-light);   border-left: 4px solid var(--red); }
+.fb { margin-top: 12px; padding: 14px 18px; font-size: 0.9375rem; display: none; }
+.fb.show { display: block; }
+.score-box { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; text-align: center; }
+.score-box .n { font-size: 2.5rem; font-weight: 700; color: var(--lab-teal); }
+
+/* ── REFERENCES ── */
+.ref { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 20px 24px; margin-bottom: 14px; font-size: 0.9375rem; }
+.ref .hang { padding-left: 2em; text-indent: -2em; }
+.ref .meta { font-size: 0.8125rem; color: var(--lab-grey-mid); margin-top: 8px; }
+
+ul.plain { margin: 0 0 16px 20px; }
+ul.plain li { margin-bottom: 6px; }
+ol.plain { margin: 0 0 16px 22px; }
+ol.plain li { margin-bottom: 6px; }
+
+.back-top { display: inline-block; margin-top: 32px; font-size: 0.875rem; color: var(--lab-teal); cursor: pointer; font-weight: 700; }
+
+/* ── FOOTER ── */
+footer.site-footer {
+  background: var(--lab-footer-bg); color: var(--lab-footer-text);
+  padding: 40px 24px; font-size: 0.875rem;
+}
+footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
+footer.site-footer a { color: var(--lab-white); }
+footer.site-footer p { margin-bottom: 8px; }
+
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .container { padding: 40px 20px 60px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 1.875rem; }
+  .tabs-bar { top: 47px; }
+  .ba .row { flex-direction: column; gap: 8px; }
+  .ba .lbl { align-self: flex-start; }
+}
+@media (max-width: 480px) {
+  table.words td { padding: 8px 10px; font-size: 0.875rem; }
+}
+
+/* ── SITE NAV (links the three pages) ── */
+.site-nav { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
+.site-nav a:hover { color: var(--lab-black); }
+.site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a href="index.html">Digital Communication Skills</a>
+    <a href="plain-english.html" class="current">Plain English</a>
+    <a href="visuals-layout.html">Visuals and Layout</a>
+    <a href="digital-communication.html">Digital Communication</a>
+  </div>
+</nav>
+
+
+<header class="site-header">
+  <div class="inner">
+    <div class="course">How to Write in Plain English</div>
+    <div class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Plain English Explorer</h1>
+  <p class="lede">Seven ways to make your writing clearer, with tools and exercises to practise each one.</p>
+  <div class="credit">
+    Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)
+  </div>
+</section>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" data-tab="basics">1 · Basics</button>
+  <button class="tab-btn" data-tab="sentences">2 · Sentences</button>
+  <button class="tab-btn" data-tab="verbs">3 · Verbs</button>
+  <button class="tab-btn" data-tab="words">4 · Words &amp; Tone</button>
+  <button class="tab-btn" data-tab="lists">5 · Nouns &amp; Lists</button>
+  <button class="tab-btn" data-tab="checklist">6 · Checklist</button>
+  <button class="tab-btn" data-tab="quiz">7 · Quiz</button>
+  <button class="tab-btn" data-tab="sources">8 · Sources</button>
+</nav>
+
+
+<!-- ═══════════ 1 · BASICS ═══════════ -->
+<div class="tab-panel active" id="tab-basics">
+<div class="container narrow">
+  <h2>What is plain English?</h2>
+  <p class="lead">A short definition, the advantages, and the myths that stop people from writing clearly.</p>
+
+  <div class="card">
+    <h3>Definition</h3>
+    <p>The Plain English Campaign (n.d.) defines plain English as a message that is written with the reader in mind, in the right tone of voice, and that is clear and short.</p>
+    <p>Three things follow from this definition:</p>
+    <ul class="plain">
+      <li>Plain English is about the <strong>reader</strong>, not about the writer. The question is always whether the reader will understand it the first time.</li>
+      <li>It is <strong>not the same as simple English</strong>. You can write about a difficult subject in plain English. You only remove the words that get in the way.</li>
+      <li>It is <strong>not easy</strong>. Writing clearly usually takes more time than writing unclearly.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Why it is worth the effort</p>
+  <p>The Plain English Campaign (n.d.) gives three main advantages:</p>
+  <ul class="plain">
+    <li>It is <strong>faster to write</strong>.</li>
+    <li>It is <strong>faster to read</strong>.</li>
+    <li>Your message gets through <strong>more often, more easily and in a friendlier way</strong>.</li>
+  </ul>
+  <p>If you spend more than an hour a day writing, you are already a professional writer in part of your job. That is why this matters.</p>
+
+  <p class="section-label">Myth or true? Click to answer</p>
+  <p>People often avoid plain English because they believe something about it that is not correct. Decide whether each statement is a myth or true.</p>
+  <div id="myth-zone"></div>
+
+  <div class="callout note">
+    <p><strong>Where does plain English belong?</strong> It was developed for public writing: letters, forms, instructions, websites and official documents. Academic writing follows some different conventions, so check what your course expects. But the core advice — short sentences, active verbs, no unnecessary words — improves almost any text.</p>
+  </div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 2 · SENTENCES ═══════════ -->
+<div class="tab-panel" id="tab-sentences">
+<div class="container narrow">
+  <h2>Keep your sentences short</h2>
+  <p class="lead">The first and easiest rule to apply.</p>
+
+  <div class="card">
+    <h3>The rule</h3>
+    <p>Most experts agree that clear writing has an average sentence length of <strong>15 to 20 words</strong> (Plain English Campaign, n.d.).</p>
+    <p>Two important points about this rule:</p>
+    <ul class="plain">
+      <li>It is an <strong>average</strong>, not a limit for every sentence. Mix short sentences with longer ones. A short sentence after a long one has real force.</li>
+      <li>Keep to <strong>one main idea</strong> in each sentence, and perhaps one related point. If a sentence contains three ideas, it usually needs to become two or three sentences.</li>
+    </ul>
+    <p>You will still write a long sentence sometimes, especially when the point is complicated. Most long sentences can be divided.</p>
+  </div>
+
+  <p class="section-label">Sentence length checker</p>
+  <p>Paste your own text below. The checker counts your sentences and shows you which ones are too long. Nothing is sent anywhere; the text stays in your browser.</p>
+  <textarea class="checker" id="checker" placeholder="Paste a paragraph of your own writing here..."></textarea>
+  <div class="btn-row">
+    <button class="btn" id="check-go">Check my text</button>
+    <button class="btn ghost" id="check-demo">Use an example</button>
+    <button class="btn ghost" id="check-clear">Clear</button>
+  </div>
+  <div id="check-out"></div>
+
+  <p class="section-label">How to break a long sentence</p>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">Because the deadline has changed, students who have already sent their work do not need to do anything, but students who have not sent their work yet should upload it to the course page by Friday at the latest, and they should also tell their tutor.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">The deadline has changed. If you have already sent your work, you do not need to do anything. If you have not, upload it to the course page by Friday. Then tell your tutor.</span></div>
+  </div>
+  <p>The long version has 46 words and four ideas. The short version has the same information in four sentences with an average of 11 words. Nothing was lost.</p>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 3 · VERBS ═══════════ -->
+<div class="tab-panel" id="tab-verbs">
+<div class="container narrow">
+  <h2>Prefer active verbs</h2>
+  <p class="lead">This is the hardest of the seven rules, and the one that changes writing most.</p>
+
+  <div class="card">
+    <h3>How a sentence fits together</h3>
+    <p>Almost every sentence has three main parts:</p>
+    <ul class="plain">
+      <li>a <strong>subject</strong> — the person, group or thing doing the action;</li>
+      <li>a <strong>verb</strong> — the action itself; and</li>
+      <li>an <strong>object</strong> — the person, group or thing the action is done to.</li>
+    </ul>
+    <p>In the sentence <em>The nurse checked the results</em>, the subject is <em>the nurse</em>, the verb is <em>checked</em>, and the object is <em>the results</em>. The verb is active, because the sentence says who does the action before it says what the action is done to.</p>
+    <p>In a passive sentence, the two swap places: <em>The results were checked by the nurse</em>. To do this, English has to add <em>were</em> and <em>by</em>. The sentence is now longer and heavier.</p>
+    <p>Remember that the subject is not always a person: <em>The storm damaged the roof</em> is active, and <em>The roof was damaged by the storm</em> is passive.</p>
+  </div>
+
+  <p class="section-label">Turning passive into active</p>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Passive</span><span class="sent">Your application has been received by our office.</span></div>
+    <div class="row after-row"><span class="lbl after">Active</span><span class="sent">We have received your application.</span></div>
+  </div>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Passive</span><span class="sent">A decision will be made by the committee next week.</span></div>
+    <div class="row after-row"><span class="lbl after">Active</span><span class="sent">The committee will decide next week.</span></div>
+  </div>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Passive</span><span class="sent">The building was closed by the city council in March.</span></div>
+    <div class="row after-row"><span class="lbl after">Active</span><span class="sent">The city council closed the building in March.</span></div>
+  </div>
+
+  <p>The Plain English Campaign (n.d.) lists three problems with passive verbs: they can confuse the reader, they make writing longer, and they make it less lively.</p>
+
+  <p class="section-label">When the passive is the right choice</p>
+  <p>The passive is not a mistake. There are four situations where it is the better option:</p>
+  <ul class="plain">
+    <li><strong>To sound less aggressive.</strong> <em>This bill has not been paid</em> is softer than <em>You have not paid this bill</em>.</li>
+    <li><strong>To avoid blaming someone.</strong> <em>A mistake was made</em> instead of <em>We made a mistake</em>.</li>
+    <li><strong>When you do not know who did it.</strong> <em>The window was broken during the night.</em></li>
+    <li><strong>When it simply sounds better</strong> in that particular sentence.</li>
+  </ul>
+  <div class="callout note">
+    <p><strong>The target:</strong> aim for about 80 to 90 percent of your verbs to be active (Plain English Campaign, n.d.). The point is not to remove every passive, but to stop using the passive automatically.</p>
+  </div>
+
+  <p class="section-label">Practice: active or passive?</p>
+  <p>Read each sentence and choose. The feedback explains the answer.</p>
+  <div id="voice-zone"></div>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 4 · WORDS & TONE ═══════════ -->
+<div class="tab-panel" id="tab-words">
+<div class="container narrow">
+  <h2>Words and tone</h2>
+  <p class="lead">Three rules that change how close your writing feels to the reader.</p>
+
+  <p class="section-label">Rule 1 — Use "you" and "we"</p>
+  <p>Call the reader <strong>you</strong>, even when you are writing to many people. Call your own organization <strong>we</strong>. If this feels strange, imagine the reader sitting on the other side of a desk. You would not call that person "the applicant".</p>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">Applicants must provide two references.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">You must give us two references.</span></div>
+  </div>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">Information can be obtained from the student office.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">You can get information from the student office.</span></div>
+  </div>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">The university will contact the student before the course begins.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">We will contact you before the course begins.</span></div>
+  </div>
+
+  <p class="section-label">Rule 2 — Choose words the reader knows</p>
+  <p>Say exactly what you mean, using the simplest words that fit. This does not mean using only short words. It means using words your particular reader will understand.</p>
+  <p><strong>Jargon</strong> is language that only one group of people understands. It is useful and efficient when you write to that group. It is a barrier when you write for the general public. If you must use a technical term, explain it the first time.</p>
+
+  <p class="section-label">Word swapper</p>
+  <p>Type a word to find a plainer alternative. These pairs come from the list in the Plain English Campaign guide (n.d.); the campaign publishes a much longer A–Z on its website.</p>
+  <input class="filter" id="word-filter" type="text" placeholder="Type a word, for example: commence">
+  <div id="word-table"></div>
+
+  <p class="section-label">Rule 3 — Do not be afraid to give instructions</p>
+  <p>A command, called an <strong>imperative</strong>, is the fastest and clearest way to tell someone what to do. Many writers avoid commands because they think they sound rude. Usually the word <em>please</em> solves that problem. If something is compulsory, leave <em>please</em> out, because it suggests the reader may refuse.</p>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">Students should submit their assignments through the course page.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">Submit your assignment through the course page.</span></div>
+  </div>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">The form should be completed and returned by Friday.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">Please fill in the form and send it back by Friday.</span></div>
+  </div>
+  <div class="callout warn">
+    <p>The second "before" example shows the most common problem in instructions: a passive verb hides who has to act. The reader has to work out that the instruction is for them.</p>
+  </div>
+
+  <p class="section-label">Apologising</p>
+  <p>When you answer a complaint or a difficult letter, the Plain English Campaign (n.d.) recommends this approach:</p>
+  <ul class="plain">
+    <li>Imagine the situation from the reader's side, and stay professional rather than emotional.</li>
+    <li>Apologise <strong>early</strong> in the message, not at the end.</li>
+    <li>If the problem is your fault, say so clearly and briefly.</li>
+    <li>Whether it is your fault or not, focus on what you can do for the other person.</li>
+  </ul>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 5 · NOUNS & LISTS ═══════════ -->
+<div class="tab-panel" id="tab-lists">
+<div class="container narrow">
+  <h2>Hidden verbs and useful lists</h2>
+  <p class="lead">One habit to remove, and one tool to use more often.</p>
+
+  <p class="section-label">Avoid nominalizations</p>
+  <p>A <strong>nominalization</strong> is a noun made from a verb. It names a process, a technique or a feeling instead of describing an action.</p>
+  <div class="card">
+    <table class="words" style="border-top:1px solid var(--lab-grey-border)">
+      <tr><td class="use">complete</td><td class="avoid" style="text-decoration:none;color:var(--lab-grey-mid)">completion</td></tr>
+      <tr><td class="use">decide</td><td class="avoid" style="text-decoration:none;color:var(--lab-grey-mid)">decision</td></tr>
+      <tr><td class="use">discuss</td><td class="avoid" style="text-decoration:none;color:var(--lab-grey-mid)">discussion</td></tr>
+      <tr><td class="use">fail</td><td class="avoid" style="text-decoration:none;color:var(--lab-grey-mid)">failure</td></tr>
+      <tr><td class="use">investigate</td><td class="avoid" style="text-decoration:none;color:var(--lab-grey-mid)">investigation</td></tr>
+      <tr><td class="use">provide</td><td class="avoid" style="text-decoration:none;color:var(--lab-grey-mid)">provision</td></tr>
+    </table>
+    <p style="margin-top:16px;margin-bottom:0;font-size:0.875rem;color:var(--lab-grey-mid)">Left: the verb. Right: the noun made from it.</p>
+  </div>
+  <p>The words themselves are not wrong. The problem is that writers use the noun <em>instead of</em> the verb it comes from. The sentence then sounds as though nothing is happening. Like the passive, too many nominalizations make writing heavy and slow.</p>
+
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">We had a discussion about the budget.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">We discussed the budget.</span></div>
+  </div>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">An investigation of the problem was carried out by the department.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">The department investigated the problem.</span></div>
+  </div>
+  <div class="ba">
+    <div class="row"><span class="lbl before">Before</span><span class="sent">The provision of feedback is the responsibility of the teacher.</span></div>
+    <div class="row after-row"><span class="lbl after">After</span><span class="sent">Teachers give feedback.</span></div>
+  </div>
+
+  <p class="section-label">Practice: find the hidden verb</p>
+  <p>Each sentence hides a verb inside a noun. Choose the verb that should be doing the work.</p>
+  <div id="nom-zone"></div>
+
+  <p class="section-label">Use lists where appropriate</p>
+  <p>Lists are an excellent way of dividing information. There are two main types.</p>
+
+  <h3>Type 1 — A list of complete sentences</h3>
+  <p>Each point is a full sentence, so each one starts with a capital letter and ends with a full stop. The list you are about to read is an example.</p>
+  <ul class="plain">
+    <li>Check the deadline before you start.</li>
+    <li>Save your file with your own name in the title.</li>
+    <li>Upload the file to the course page.</li>
+  </ul>
+
+  <h3>Type 2 — A list inside one continuous sentence</h3>
+  <p>Here the introduction and the points form a single sentence. Each point starts with a small letter and ends with a semicolon. Put <em>and</em> or <em>or</em> after the second-to-last point.</p>
+  <p>You can apply for the exemption if:</p>
+  <ul class="plain">
+    <li>you have completed a similar course elsewhere;</li>
+    <li>you passed that course within the last five years; and</li>
+    <li>you can provide an official transcript;</li>
+  </ul>
+  <p>and your tutor supports the application.</p>
+
+  <div class="callout note">
+    <p><strong>The grammar test.</strong> Read the introduction together with each point on its own. Every combination must make a correct sentence. If one point does not fit, rewrite it or move it out of the list.</p>
+  </div>
+
+  <div class="callout note">
+    <p><strong>Bullets or numbers?</strong> Use bullet points. Numbers and letters give the reader extra information to process, so use them only when the order matters or when you need to refer to a point later.</p>
+  </div>
+
+  <p class="section-label">Myths you can ignore</p>
+  <p>The Plain English Campaign (n.d.) is clear that several well-known "rules" are not rules at all. You may:</p>
+  <ul class="plain">
+    <li>start a sentence with <em>and</em>, <em>but</em>, <em>because</em>, <em>so</em> or <em>however</em>;</li>
+    <li>split an infinitive, as in <em>to boldly go</em>;</li>
+    <li>end a sentence with a preposition; and</li>
+    <li>use the same word twice in a sentence if there is no better word.</li>
+  </ul>
+  <p>Break these so-called rules when doing so makes the sentence flow better, not simply because you can.</p>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 6 · CHECKLIST ═══════════ -->
+<div class="tab-panel" id="tab-checklist">
+<div class="container narrow">
+  <h2>Before you send it</h2>
+  <p class="lead">The summary from the guide, as a checklist. Tick each item as you check your own text.</p>
+  <div class="check-bar" id="check-bar">0 of 8 checked</div>
+  <div id="checklist-zone"></div>
+  <div class="btn-row">
+    <button class="btn ghost" id="checklist-reset">Clear all</button>
+  </div>
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 7 · QUIZ ═══════════ -->
+<div class="tab-panel" id="tab-quiz">
+<div class="container narrow">
+  <h2>Check your understanding</h2>
+  <p class="lead">Eight questions on the seven rules. You have one attempt for each question.</p>
+  <div id="quiz-zone"></div>
+  <div class="score-box" id="score-box" style="display:none;">
+    <div class="n" id="score-n">0 / 8</div>
+    <p id="score-msg"></p>
+    <button class="btn ghost" id="quiz-reset">Try again</button>
+  </div>
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<!-- ═══════════ 8 · SOURCES ═══════════ -->
+<div class="tab-panel" id="tab-sources">
+<div class="container narrow">
+  <h2>Sources</h2>
+  <p class="lead">The source used to build this tool.</p>
+
+  <div class="ref">
+    <p class="hang">Plain English Campaign. (n.d.). <em>How to write in plain English</em> [PDF]. <a href="https://www.plainenglish.co.uk/" target="_blank">https://www.plainenglish.co.uk/</a></p>
+    <p class="meta">The guide was downloaded from the campaign's free guides page: <a href="https://www.plainenglish.co.uk/free-guides" target="_blank">https://www.plainenglish.co.uk/free-guides</a>. All the rules in tabs 1–6 come from this guide.</p>
+  </div>
+
+  <div class="callout note">
+    <p><strong>Copyright.</strong> The Plain English Campaign owns the copyright to its guide. This tool summarizes the advice in different words and does not reproduce the guide. Read the original on the campaign's website, where the free guides and a much longer A–Z of words to avoid are available.</p>
+  </div>
+
+  <p class="section-label">How this tool was built</p>
+  <p>The rules were adapted and reorganized from the source above for the Language Centre at <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>. The example sentences, the exercises and the sentence-length checker were written for this tool.</p>
+
+  <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
+</div>
+</div>
+
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
+       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+    <p>Source: Plain English Campaign. (n.d.). <a href="https://www.plainenglish.co.uk/" target="_blank">How to write in plain English</a>.</p>
+    <p>Created with Claude Opus 5 and Fable 5.1.</p>
+  </div>
+</footer>
+
+<script>
+/* ── TABS ── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ── MYTH OR TRUE ── */
+const MYTHS = [
+  { txt: 'Plain English means writing as if the reader were a child.',
+    ans: 'Myth',
+    why: 'Almost any text, from a leaflet to a legal document, can be written in plain English without sounding simple or talking down to the reader.' },
+  { txt: 'Plain English means making your message shorter and leaving information out.',
+    ans: 'Myth',
+    why: 'The meaning stays the same. Some of the largest insurance companies in the UK explain everything in full in plain English.' },
+  { txt: 'Plain English bans long words and new words.',
+    ans: 'Myth',
+    why: 'No word is banned. You choose the simplest word that fits the meaning and that your reader will understand.' },
+  { txt: 'Plain English is used mainly by people who are not confident writers.',
+    ans: 'Myth',
+    why: 'The opposite is true. Most modern senior managers write in plain English, because it saves their readers time.' },
+  { txt: 'You can start a sentence with "and" or "but".',
+    ans: 'True',
+    why: 'This is one of the false rules the guide removes. Do it when it makes the sentence flow better.' },
+  { txt: 'You must never end a sentence with a preposition.',
+    ans: 'Myth',
+    why: 'You can end a sentence with a preposition. The guide treats this as a myth, not a rule.' },
+  { txt: 'Writing in plain English is easy.',
+    ans: 'Myth',
+    why: 'The guide says clearly that it is not as easy as people think. Clear writing usually needs more time and more rewriting.' }
+];
+function buildMyths() {
+  document.getElementById('myth-zone').innerHTML = MYTHS.map((m, i) =>
+    '<div class="ex-item" data-i="' + i + '">' +
+      '<div class="txt">' + m.txt + '</div>' +
+      '<div class="sbtns">' +
+        '<button class="sbtn" data-o="Myth">Myth</button>' +
+        '<button class="sbtn" data-o="True">True</button>' +
+      '</div><div class="why"></div></div>').join('');
+  wireChoice('#myth-zone', MYTHS);
+}
+
+/* shared handler for the three choice exercises */
+function wireChoice(sel, DATA) {
+  document.querySelectorAll(sel + ' .ex-item').forEach(item => {
+    const i = parseInt(item.dataset.i, 10);
+    item.querySelectorAll('.sbtn').forEach(b => {
+      b.addEventListener('click', () => {
+        if (item.dataset.done) return;
+        item.dataset.done = '1';
+        const correct = DATA[i].ans;
+        item.querySelectorAll('.sbtn').forEach(x => {
+          if (x.dataset.o === correct) x.classList.add('right');
+          else if (x === b) x.classList.add('wrongpick');
+        });
+        const why = item.querySelector('.why');
+        why.textContent = (b.dataset.o === correct ? '✓ ' : '✗ ' + correct + ' — ') + DATA[i].why;
+        why.classList.add('show');
+      });
+    });
+  });
+}
+buildMyths();
+
+/* ── SENTENCE LENGTH CHECKER ── */
+const DEMO = 'Following the recent review of our procedures, it has been decided that all applications for exemption, which were previously processed by the faculty office, will in future be processed centrally by the student services team, and applicants are therefore advised that any correspondence regarding an application should be directed to that team rather than to the faculty office. The implementation of this change will take place on 1 September. Should you wish to obtain further particulars prior to that date, information can be obtained from the student services helpdesk.';
+
+function splitSentences(text) {
+  return text
+    .replace(/\s+/g, ' ')
+    .split(/(?<=[.!?])\s+/)
+    .map(s => s.trim())
+    .filter(s => s.replace(/[^A-Za-z0-9]/g, '').length > 0);
+}
+function countWords(s) {
+  return s.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
+}
+function runCheck() {
+  const text = document.getElementById('checker').value.trim();
+  const out = document.getElementById('check-out');
+  if (!text) {
+    out.innerHTML = '<div class="callout warn"><p>Please paste some text first, or use the example.</p></div>';
+    return;
+  }
+  const sents = splitSentences(text);
+  const counts = sents.map(countWords);
+  const words = counts.reduce((a, b) => a + b, 0);
+  const avg = words / sents.length;
+  const longest = Math.max.apply(null, counts);
+  const longs = sents.map((s, i) => ({ s: s, n: counts[i] })).filter(x => x.n > 25);
+
+  let cls = '', verdict = '';
+  if (avg <= 20) { cls = ''; verdict = 'Your average is inside the 15 to 20 word range that the guide recommends. Check the individual sentences below.'; }
+  else if (avg <= 25) { cls = 'near'; verdict = 'Your average is a little above the recommended range. Look for sentences that contain more than one idea.'; }
+  else { cls = 'over'; verdict = 'Your average is well above the recommended range. Divide the longest sentences first.'; }
+  if (avg < 12) verdict = 'Your sentences are short. That is not a problem, but check that the text does not sound broken up. Mix in a longer sentence sometimes.';
+
+  let html = '<div class="stats">' +
+    '<div class="stat"><div class="n">' + sents.length + '</div><div class="l">Sentences</div></div>' +
+    '<div class="stat"><div class="n">' + words + '</div><div class="l">Words</div></div>' +
+    '<div class="stat"><div class="n ' + cls + '">' + avg.toFixed(1) + '</div><div class="l">Average length</div></div>' +
+    '<div class="stat"><div class="n ' + (longest > 25 ? 'over' : '') + '">' + longest + '</div><div class="l">Longest</div></div>' +
+    '</div>' +
+    '<div class="callout ' + (avg <= 20 ? 'ok' : 'warn') + '"><p>' + verdict + '</p></div>';
+
+  if (longs.length) {
+    html += '<div class="long-list"><p style="font-weight:700">Sentences over 25 words (' + longs.length + ')</p>' +
+      longs.map(x => '<div class="item"><span class="cnt">' + x.n + ' words</span> — ' + x.s + '</div>').join('') +
+      '</div>';
+  } else {
+    html += '<div class="callout ok"><p>No sentence is longer than 25 words. Well done.</p></div>';
+  }
+  out.innerHTML = html;
+}
+document.getElementById('check-go').addEventListener('click', runCheck);
+document.getElementById('check-demo').addEventListener('click', () => {
+  document.getElementById('checker').value = DEMO;
+  runCheck();
+});
+document.getElementById('check-clear').addEventListener('click', () => {
+  document.getElementById('checker').value = '';
+  document.getElementById('check-out').innerHTML = '';
+});
+
+/* ── ACTIVE OR PASSIVE ── */
+const VOICE = [
+  { txt: 'The results were checked by two researchers.',
+    ans: 'Passive',
+    why: 'The object comes first and the doer arrives late, after "by". Active version: Two researchers checked the results.' },
+  { txt: 'Our team answers every email within two working days.',
+    ans: 'Active',
+    why: 'The subject "our team" does the action, and the verb comes straight after it.' },
+  { txt: 'Payment can be made online.',
+    ans: 'Passive',
+    why: 'There is no doer at all. Active version: You can pay online. This is the version the reader needs.' },
+  { txt: 'The city council closed the road for three weeks.',
+    ans: 'Active',
+    why: 'The doer, the action and the thing acted on appear in that order.' },
+  { txt: 'Mistakes were made during the first week of the project.',
+    ans: 'Passive',
+    why: 'A classic example of the passive used to avoid saying who is responsible. Sometimes that is what you want. Often it is not.' },
+  { txt: 'Please complete the form before Friday.',
+    ans: 'Active',
+    why: 'A command is active. The subject "you" is not written, but the reader understands it immediately.' },
+  { txt: 'The new policy was approved by the board in April.',
+    ans: 'Passive',
+    why: 'Active version: The board approved the new policy in April. Two words shorter and clearer about who acted.' },
+  { txt: 'The storm damaged three buildings on campus.',
+    ans: 'Active',
+    why: 'The subject is not a person here, but the verb is still active: the storm does the damaging.' }
+];
+function buildVoice() {
+  document.getElementById('voice-zone').innerHTML = VOICE.map((v, i) =>
+    '<div class="ex-item" data-i="' + i + '">' +
+      '<div class="txt">' + v.txt + '</div>' +
+      '<div class="sbtns">' +
+        '<button class="sbtn" data-o="Active">Active</button>' +
+        '<button class="sbtn" data-o="Passive">Passive</button>' +
+      '</div><div class="why"></div></div>').join('');
+  wireChoice('#voice-zone', VOICE);
+}
+buildVoice();
+
+/* ── WORD SWAPPER ── */
+const WORDS = [
+  ['additional', 'extra'], ['advise', 'tell'], ['applicant', 'you'], ['commence', 'start'],
+  ['complete', 'fill in'], ['comply with', 'keep to'], ['consequently', 'so'],
+  ['ensure', 'make sure'], ['forward', 'send'], ['in excess of', 'more than'],
+  ['in the event of', 'if'], ['on request', 'if you ask'], ['particulars', 'details'],
+  ['per annum', 'a year'], ['persons', 'people'], ['prior to', 'before'],
+  ['purchase', 'buy'], ['regarding', 'about'], ['should you wish', 'if you want'],
+  ['terminate', 'end'], ['whilst', 'while']
+];
+function renderWords(q) {
+  q = (q || '').trim().toLowerCase();
+  const hits = WORDS.filter(w => !q || w[0].includes(q) || w[1].includes(q));
+  const el = document.getElementById('word-table');
+  if (!hits.length) {
+    el.innerHTML = '<div class="no-hits">No match. This is a short list; the campaign publishes a much longer A–Z.</div>';
+    return;
+  }
+  el.innerHTML = '<table class="words">' +
+    hits.map(w => '<tr><td class="avoid">' + w[0] + '</td><td class="use">' + w[1] + '</td></tr>').join('') +
+    '</table>';
+}
+document.getElementById('word-filter').addEventListener('input', e => renderWords(e.target.value));
+renderWords('');
+
+/* ── HIDDEN VERBS ── */
+const NOM = [
+  { txt: 'The department carried out an investigation of the complaint.',
+    ans: 'investigate',
+    why: 'Better: The department investigated the complaint. Six words instead of nine, and the action is now the verb.' },
+  { txt: 'We will make a decision about your application next week.',
+    ans: 'decide',
+    why: 'Better: We will decide about your application next week.' },
+  { txt: 'The completion of the building took two years.',
+    ans: 'complete',
+    why: 'Better: The builders completed the work in two years. Naming the doer also removes the passive feeling.' },
+  { txt: 'There was a failure of the heating system on Monday.',
+    ans: 'fail',
+    why: 'Better: The heating system failed on Monday.' },
+  { txt: 'The provision of extra support is available for first-year students.',
+    ans: 'provide',
+    why: 'Better: We provide extra support for first-year students.' }
+];
+function buildNom() {
+  const opts = ['complete', 'decide', 'fail', 'investigate', 'provide'];
+  document.getElementById('nom-zone').innerHTML = NOM.map((n, i) =>
+    '<div class="ex-item" data-i="' + i + '">' +
+      '<div class="txt">' + n.txt + '</div>' +
+      '<div class="sbtns">' + opts.map(o => '<button class="sbtn" data-o="' + o + '">' + o + '</button>').join('') +
+      '</div><div class="why"></div></div>').join('');
+  wireChoice('#nom-zone', NOM);
+}
+buildNom();
+
+/* ── CHECKLIST ── */
+const CHECKS = [
+  'I stopped and planned the points in a logical order before I started writing.',
+  'I used short words wherever a short word says the same thing.',
+  'I used everyday English, and I explained any technical term I had to keep.',
+  'My sentences average about 15 to 20 words, with one main idea in each.',
+  'Most of my verbs are active. I kept the passive only where it does a job.',
+  'I removed the words that add nothing.',
+  'I wrote as if I were talking to the reader, with the right tone of voice.',
+  'I read it through once more, and it is clear, helpful, human and polite.'
+];
+function buildChecklist() {
+  document.getElementById('checklist-zone').innerHTML = CHECKS.map((c, i) =>
+    '<label class="check-item" data-i="' + i + '"><input type="checkbox"><span>' + c + '</span></label>').join('');
+  document.querySelectorAll('.check-item').forEach(item => {
+    const box = item.querySelector('input');
+    box.addEventListener('change', () => {
+      item.classList.toggle('done', box.checked);
+      updateBar();
+    });
+  });
+  updateBar();
+}
+function updateBar() {
+  const n = document.querySelectorAll('.check-item input:checked').length;
+  const bar = document.getElementById('check-bar');
+  bar.textContent = n + ' of ' + CHECKS.length + ' checked';
+  if (n === CHECKS.length) bar.textContent = 'All ' + CHECKS.length + ' checked. Send it.';
+}
+buildChecklist();
+document.getElementById('checklist-reset').addEventListener('click', buildChecklist);
+
+/* ── QUIZ ── */
+const QUIZ = [
+  { q: 'What average sentence length does the guide recommend?',
+    o: ['5 to 10 words', '15 to 20 words', '25 to 30 words', 'There is no recommendation'],
+    c: 1,
+    f: 'An average of 15 to 20 words. It is an average across the text, not a limit for every single sentence.' },
+  { q: 'Which sentence uses an active verb?',
+    o: ['The report was written by the working group.',
+        'The working group wrote the report.',
+        'The report has been completed.',
+        'It was decided that a report would be written.'],
+    c: 1,
+    f: 'The doer comes first, then the action, then the thing acted on. The other three hide or delay the doer.' },
+  { q: 'According to the guide, what proportion of your verbs should be active?',
+    o: ['About 50 percent', 'About 65 percent', 'About 80 to 90 percent', 'One hundred percent'],
+    c: 2,
+    f: 'About 80 to 90 percent. The passive still has real uses, so the aim is not to remove it completely.' },
+  { q: 'Which of these is a good reason to use the passive?',
+    o: ['It sounds more professional',
+        'It makes the sentence longer',
+        'You do not know who did the action',
+        'It is the normal choice in written communication'],
+    c: 2,
+    f: 'When the doer is unknown, the passive is the natural choice: "The window was broken during the night."' },
+  { q: 'What is a nominalization?',
+    o: ['A verb made from a noun',
+        'A noun made from a verb',
+        'A long word borrowed from Latin',
+        'A list written as one sentence'],
+    c: 1,
+    f: 'A noun made from a verb, such as "investigation" from "investigate". The problem starts when the noun replaces the verb.' },
+  { q: 'Which version follows the guide?',
+    o: ['Applicants should ensure that the form is completed prior to Friday.',
+        'The form should be completed by applicants before Friday.',
+        'Please fill in the form before Friday.',
+        'It is required that the completion of the form takes place before Friday.'],
+    c: 2,
+    f: 'A command, the word "you" understood, a plain verb instead of "ensure" and "completion", and "before" instead of "prior to".' },
+  { q: 'In a list that forms one continuous sentence, how should each point end?',
+    o: ['With a full stop', 'With a semicolon', 'With a comma', 'With no punctuation'],
+    c: 1,
+    f: 'With a semicolon, and each point starts with a small letter. Put "and" or "or" after the second-to-last point.' },
+  { q: 'You are answering a complaint. What does the guide recommend?',
+    o: ['Explain the background fully before you apologise',
+        'Apologise early, and focus on what you can do for the reader',
+        'Avoid apologising, because it admits fault',
+        'Keep the tone emotional so the reader feels understood'],
+    c: 1,
+    f: 'Apologise early and briefly, say so if the problem is your fault, and emphasise what you can do for the other person.' }
+];
+let answeredCount = 0, score = 0;
+function buildQuiz() {
+  answeredCount = 0; score = 0;
+  document.getElementById('score-box').style.display = 'none';
+  document.getElementById('quiz-zone').innerHTML = QUIZ.map((item, i) =>
+    '<div class="q" data-i="' + i + '">' +
+      '<div class="stem">' + (i + 1) + '. ' + item.q + '</div>' +
+      item.o.map((o, j) => '<button class="opt-btn" data-j="' + j + '">' + o + '</button>').join('') +
+      '<div class="fb"></div>' +
+    '</div>').join('');
+  document.querySelectorAll('.q').forEach(qEl => {
+    const i = parseInt(qEl.dataset.i, 10);
+    qEl.querySelectorAll('.opt-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        if (qEl.dataset.done) return;
+        qEl.dataset.done = '1';
+        const j = parseInt(b.dataset.j, 10);
+        const ok = (j === QUIZ[i].c);
+        if (ok) score++;
+        answeredCount++;
+        qEl.querySelectorAll('.opt-btn').forEach(x => {
+          if (parseInt(x.dataset.j, 10) === QUIZ[i].c) x.classList.add('correct');
+          else if (x === b) x.classList.add('wrong');
+        });
+        const fb = qEl.querySelector('.fb');
+        fb.className = 'fb show callout ' + (ok ? 'ok' : 'bad');
+        fb.innerHTML = '<p style="margin-bottom:0">' + (ok ? '<strong>Correct.</strong> ' : '<strong>Not correct.</strong> ') + QUIZ[i].f + '</p>';
+        if (answeredCount === QUIZ.length) showScore();
+      });
+    });
+  });
+}
+function showScore() {
+  const box = document.getElementById('score-box');
+  box.style.display = 'block';
+  document.getElementById('score-n').textContent = score + ' / ' + QUIZ.length;
+  let msg;
+  if (score === QUIZ.length) msg = 'Full marks. Now use the checklist on something you have written.';
+  else if (score >= 6) msg = 'A good result. Look again at the questions you got wrong, then try once more.';
+  else if (score >= 4) msg = 'Halfway. Tabs 3 and 5 contain the two rules that most people find difficult.';
+  else msg = 'Read tabs 1 to 5 again before you try a second time.';
+  document.getElementById('score-msg').textContent = msg;
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+buildQuiz();
+document.getElementById('quiz-reset').addEventListener('click', () => {
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
