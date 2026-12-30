@@ -57,7 +57,7 @@ a:hover { text-decoration: none; }
 .tabs-bar {
   background: var(--lab-white);
   border-bottom: 1px solid var(--lab-grey-border);
-  display: flex; overflow-x: auto; scrollbar-width: none;
+  display: flex; justify-content: safe center; overflow-x: auto; scrollbar-width: none;
   position: sticky; top: 0; z-index: 99;
 }
 .tabs-bar::-webkit-scrollbar { display: none; }
@@ -242,7 +242,6 @@ footer.site-footer p { margin-bottom: 8px; }
   .container { padding: 40px 20px 60px; }
   .hero { padding: 40px 20px; }
   .hero h1 { font-size: 1.875rem; }
-  .tabs-bar { top: 47px; }
   .ba .row { flex-direction: column; gap: 8px; }
   .ba .lbl { align-self: flex-start; }
 }
@@ -252,7 +251,7 @@ footer.site-footer p { margin-bottom: 8px; }
 
 /* ── SITE NAV (links the three pages) ── */
 .site-nav { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
-.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.site-nav .site-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; justify-content: center; }
 .site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
 .site-nav a:hover { color: var(--lab-black); }
 .site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
