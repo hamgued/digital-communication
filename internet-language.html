@@ -76,6 +76,16 @@ footer.site-footer p { margin-bottom: 8px; }
 .site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
 .site-nav a:hover { color: var(--lab-black); }
 .site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+#tab-sources a { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  table.words thead { display: none; }
+  table.words tr, table.words td { display: block; }
+  table.words tr { padding: 10px 0; border-bottom: 1px solid var(--lab-grey-border); }
+  table.words td { border: none; padding: 3px 14px; }
+  table.words td:nth-child(2)::before { content: 'Meaning: '; font-weight: 700; }
+  table.words td:nth-child(3)::before { content: 'How it is made: '; font-weight: 700; }
+  table.words td:nth-child(4)::before { content: 'Example: '; font-weight: 700; }
+}
 </style>
 </head>
 <body>
@@ -93,7 +103,7 @@ footer.site-footer p { margin-bottom: 8px; }
 
 <section class="hero">
   <h1>Internet Language</h1>
-  <p class="lede">How people write online: informal spellings, emoji, hashtags, laughter and algospeak.</p>
+  <p class="lede">How people write online: informal spellings, laughter, tone, emoji, new words and algospeak.</p>
   <div class="credit">
     Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
     (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
@@ -105,9 +115,11 @@ footer.site-footer p { margin-bottom: 8px; }
   <div class="tabs-inner">
     <button class="tab-btn active" data-tab="features">1 · Seven Features</button>
     <button class="tab-btn" data-tab="laughing">2 · Laughing Online</button>
-    <button class="tab-btn" data-tab="algospeak">3 · Algospeak</button>
-    <button class="tab-btn" data-tab="history">4 · Internet English</button>
-    <button class="tab-btn" data-tab="sources">5 · Sources</button>
+    <button class="tab-btn" data-tab="tone">3 · Tone and Emoji</button>
+    <button class="tab-btn" data-tab="words">4 · New Words</button>
+    <button class="tab-btn" data-tab="algospeak">5 · Algospeak</button>
+    <button class="tab-btn" data-tab="history">6 · Internet English</button>
+    <button class="tab-btn" data-tab="sources">7 · Sources</button>
   </div>
 </nav>
 
@@ -118,22 +130,22 @@ footer.site-footer p { margin-bottom: 8px; }
   <p class="lead">Linguist Gretchen McCulloch (2015) argues that online writing makes English more flexible, not worse. People who use internet slang also tend to do well in standard English, because they know when each style fits.</p>
   <div class="feat"><h3>1. Hashtags</h3>
     <p>Some hashtags link posts on the same topic; others add a comment or a feeling.</p>
-    <div class="ex"><strong>Examples:</strong> <em>#WorldCup</em>, <em>#COP30</em> (topic) · <em>Missed the bus again #mondaymood</em>, <em>Finally finished my thesis #nofilter #proud</em> (comment)</div></div>
+    <div class="ex"><strong>Examples:</strong> <em>#WorldCup</em>, <em>#COP31</em>, <em>#BookTok</em> (topic) · <em>Missed the bus again #mondaymood</em>, <em>Finally finished my thesis #nofilter #proud</em>, <em>Burnt the pasta. Again. #masterchef</em> (comment)</div></div>
   <div class="feat"><h3>2. Showing how formal you are</h3>
     <p>Informal spellings are not mistakes: they signal that the writer feels relaxed and close to the reader.</p>
-    <div class="ex"><strong>Examples:</strong> <em>u coming tonight?</em> · <em>rlly</em> for <em>really</em> · <em>k</em> for <em>OK</em> · <em>idk</em> (<em>I don't know</em>) · <em>ngl</em> (<em>not gonna lie</em>) · <em>thx</em></div></div>
+    <div class="ex"><strong>Examples:</strong> <em>u coming tonight?</em> · <em>rlly</em> for <em>really</em> · <em>k</em> for <em>OK</em> · <em>idk</em> (<em>I don't know</em>) · <em>ngl</em> (<em>not gonna lie</em>) · <em>tbh</em> (<em>to be honest</em>) · <em>imo</em> (<em>in my opinion</em>) · <em>iykyk</em> (<em>if you know, you know</em>) · <em>thx</em></div></div>
   <div class="feat"><h3>3. Writing with pictures</h3>
     <p>Emoji, GIFs and photos do the work of faces, voices and gestures.</p>
-    <div class="ex"><strong>Examples:</strong> <em>Nice job 👍</em> · <em>I can't believe it 😂</em> · <em>Exam tomorrow 😬</em> · <em>Thank you so much 🙏</em> · a reaction GIF instead of a reply</div></div>
+    <div class="ex"><strong>Examples:</strong> <em>Nice job 👍</em> · <em>I can't believe it 😂</em> · <em>Exam tomorrow 😬</em> · <em>Thank you so much 🙏</em> · <em>Big news coming 👀</em> · <em>We did it 🎉🎉🎉</em> · a reaction GIF instead of a reply</div></div>
   <div class="feat"><h3>4. Ending a conversation</h3>
     <p>A like or a heart closes an exchange: it says "seen, and I feel positive".</p>
-    <div class="ex"><strong>Examples:</strong> a ❤️ under <em>See you at 6!</em> · a 👍 on a colleague's <em>I've sent the file</em> · liking the last message in a group chat</div></div>
+    <div class="ex"><strong>Examples:</strong> a ❤️ under <em>See you at 6!</em> · a 👍 on a colleague's <em>I've sent the file</em> · liking the last message in a group chat · a 😂 on a joke, with no other reply</div></div>
   <div class="feat"><h3>5. Marking sarcasm</h3>
     <p>Writers have found quiet ways to show they do not mean what they write.</p>
-    <div class="ex"><strong>Examples:</strong> <em>Oh great, another Monday 🙃</em> · <em>/s</em> at the end of a post · <em>sooo helpful</em> · <em>Wow. Just wow.</em> · <em>Thanks for the *very* clear instructions</em></div></div>
+    <div class="ex"><strong>Examples:</strong> <em>Oh great, another Monday 🙃</em> · <em>/s</em> at the end of a post · <em>sooo helpful</em> · <em>Wow. Just wow.</em> · <em>Thanks for the *very* clear instructions</em> · <em>what a "great" idea</em> · <em>i LoVe GrOuP wOrK</em> (mixed capitals for a mocking voice)</div></div>
   <div class="feat"><h3>6. Mapping dialects</h3>
     <p>Posts with location data show linguists where people use particular words.</p>
-    <div class="ex"><strong>Examples:</strong> <em>y'all</em> in the southern United States · <em>and all that</em> in New York · <em>wee</em> (small) in Scotland · <em>arvo</em> (afternoon) in Australia</div></div>
+    <div class="ex"><strong>Examples:</strong> <em>y'all</em> in the southern United States · <em>and all that</em> in New York · <em>wee</em> (small) in Scotland · <em>arvo</em> (afternoon) in Australia · <em>craic</em> (fun, news) in Ireland · <em>eh?</em> in Canada</div></div>
   <div class="feat"><h3>7. More writing practice</h3>
     <p>Most people now write every day online, which should help formal writing too.</p>
     <div class="ex"><strong>Examples:</strong> group chats, comments, reviews, posts and texts every day, not only essays at school</div></div>
@@ -155,7 +167,7 @@ footer.site-footer p { margin-bottom: 8px; }
     <tbody>
       <tr><td>Acronyms</td><td><em>LOL</em>, <em>lolol</em>, <em>LMAO</em>, <em>LMFAO</em>, <em>ROFL</em>, <em>IJBOL</em> (<em>I just burst out laughing</em>)</td><td><em>LOL</em> has weakened and often just means friendly; <em>LMAO</em> and <em>IJBOL</em> show real laughter</td></tr>
       <tr><td>Haha</td><td><em>heh</em>, <em>hehe</em>, <em>haha</em>, <em>hahahaha</em>, <em>HAHA</em>, <em>mwahaha</em> (evil laugh)</td><td>Plain <em>haha</em> is mild; longer forms and capitals are stronger</td></tr>
-      <tr><td>Other languages</td><td><em>jajaja</em> (Spanish), <em>5555</em> (Thai), <em>ㅋㅋㅋ</em> (Korean), <em>mdr</em> (French), <em>kkkk</em> (Brazilian Portuguese)</td><td>The same idea with each language's own sounds or abbreviations</td></tr>
+      <tr><td>Other languages</td><td><em>jajaja</em> (Spanish), <em>5555</em> (Thai), <em>ㅋㅋㅋ</em> (Korean), <em>mdr</em> (French), <em>kkkk</em> (Brazilian Portuguese), <em>www</em> (Japanese)</td><td>The same idea with each language's own sounds or abbreviations</td></tr>
       <tr><td>Pictures</td><td>😂, 🤣, 💀 (<em>I'm dead</em>, i.e. very funny), <em>:D</em>, <em>XD</em>, stickers, GIFs, a selfie</td><td>😂 is the most used, though some younger users find it uncool</td></tr>
       <tr><td>Quiet amusement</td><td><em>LQTM</em> (<em>laughing quietly to myself</em>), <em>NE</em> (<em>nose exhale</em>)</td><td>Only slightly funny</td></tr>
     </tbody>
@@ -167,7 +179,97 @@ footer.site-footer p { margin-bottom: 8px; }
 </div>
 </div>
 
-<!-- 3 · ALGOSPEAK -->
+<!-- 3 · TONE AND EMOJI -->
+<div class="tab-panel" id="tab-tone">
+<div class="container">
+  <h2>Tone and emoji</h2>
+  <p class="lead">Readers cannot hear your voice or see your face online. Punctuation, spelling and emoji show how you mean something, but not every reader understands them in the same way.</p>
+
+  <p class="section-label">Punctuation and spelling</p>
+  <p>Researchers at Binghamton University found that readers understood one-word replies such as <em>yup</em> and <em>yup.</em> differently. Text messages that ended with a full stop also seemed less sincere (Binghamton University, 2017).</p>
+  <table class="scale">
+    <thead><tr><th>You write</th><th>A reader may hear</th></tr></thead>
+    <tbody>
+      <tr><td><em>Fine</em> / <em>Fine.</em></td><td>I agree / I am annoyed</td></tr>
+      <tr><td><em>Thanks!</em> / <em>Thanks.</em></td><td>Warm / cold or formal</td></tr>
+      <tr><td><em>We need to talk</em> / <em>We need to talk...</em></td><td>Serious / worrying, something is left unsaid</td></tr>
+      <tr><td><em>sooooo good</em>, <em>nooooo</em></td><td>Strong feeling, like a stretched word in speech</td></tr>
+      <tr><td><em>I SAID NO</em> / <em>I GOT THE JOB</em></td><td>Shouting: angry / excited</td></tr>
+      <tr><td><em>no worries at all, take your time</em></td><td>Relaxed: no capital letter, no full stop</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.875rem;color:var(--lab-grey-mid)">Examples and descriptions added for illustration.</p>
+
+  <p class="section-label">Tone tags</p>
+  <p>Some writers add a short tag at the end of a message to say how they mean it. Tags help readers who find tone difficult to judge in writing.</p>
+  <table class="scale">
+    <thead><tr><th>Tag</th><th>Means</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><em>/s</em></td><td>sarcastic</td><td><em>I just love Monday meetings /s</em></td></tr>
+      <tr><td><em>/j</em></td><td>joking</td><td><em>You're fired /j</em></td></tr>
+      <tr><td><em>/srs</em></td><td>serious</td><td><em>This is the best soup I've ever had /srs</em></td></tr>
+      <tr><td><em>/gen</em></td><td>genuine</td><td><em>What does this word mean? /gen</em></td></tr>
+      <tr><td><em>/nm</em></td><td>not mad</td><td><em>You forgot to call me /nm</em></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.875rem;color:var(--lab-grey-mid)">Tags from ASERT (n.d.); example sentences added for illustration.</p>
+
+  <p class="section-label">Same emoji, different readers</p>
+  <p>Younger and older users may read the same emoji differently (Ferdinands, 2025).</p>
+  <table class="scale">
+    <thead><tr><th>Emoji</th><th>Many people mean</th><th>Some younger users read</th></tr></thead>
+    <tbody>
+      <tr><td>👍</td><td>Good, OK</td><td>Passive-aggressive: <em>fine, whatever</em></td></tr>
+      <tr><td>🙂</td><td>A friendly smile</td><td>Fake happiness or dry humour</td></tr>
+      <tr><td>😂</td><td>Very funny</td><td>Old-fashioned</td></tr>
+      <tr><td>💀</td><td>Death, danger</td><td><em>I'm dead</em>: very funny</td></tr>
+      <tr><td>😭</td><td>Very sad</td><td>Strong, mostly positive feeling: so funny or so sweet</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.875rem;color:var(--lab-grey-mid)">Based on Ferdinands (2025), who describes her own observations, and Dictionary.com (2022) for 😭. These are tendencies, not rules.</p>
+
+  <div class="callout">
+    <p><strong>Think about it:</strong> your manager answers your long message with 👍. What do you think it means? Would it mean the same from a close friend?</p>
+  </div>
+</div>
+</div>
+
+<!-- 4 · NEW WORDS -->
+<div class="tab-panel" id="tab-words">
+<div class="container">
+  <h2>New words</h2>
+  <p class="lead">Dictionaries choose a Word of the Year to show what people are talking about. Many recent choices come from the internet.</p>
+
+  <table class="scale words">
+    <thead><tr><th>Word</th><th>Meaning</th><th>How it is made</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><em>slopaganda</em><br>Oxford, 2026</td><td>low-quality propaganda made with AI</td><td>Two words blended: <em>slop</em> + <em>propaganda</em></td><td><em>That video isn't news, it's slopaganda.</em></td></tr>
+      <tr><td><em>maxxing</em><br>Dictionary.com, 2026</td><td>doing something as fully as possible</td><td>A word shortened (<em>maximizing</em>) and used as an ending: <em>tokenmaxxing</em> (using as much AI as possible), <em>nonnamaxxing</em> (living like an Italian grandmother)</td><td><em>I'm librarymaxxing until the exam.</em></td></tr>
+      <tr><td><em>mogging</em><br>Collins, 2026</td><td>outshining someone or something</td><td>Probably from an acronym (<em>AMOG</em>) that became a verb</td><td><em>Her slides are mogging mine.</em></td></tr>
+      <tr><td><em>rage bait</em><br>Oxford, 2025</td><td>posts written to make people angry, so that they click and comment</td><td>Two words put together</td><td><em>Don't reply, it's rage bait.</em></td></tr>
+      <tr><td><em>six-seven</em><br>Oxford children's slang word, 2025</td><td>no clear meaning: a joke shared by a group</td><td>A number used as slang</td><td><em>"How many are coming?" "Six-seven!"</em></td></tr>
+      <tr><td><em>brain rot</em><br>Oxford, 2024</td><td>the idea that too much trivial online content is bad for your mind; also the content itself</td><td>Two words put together</td><td><em>Three hours of brain rot and no homework.</em></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.875rem;color:var(--lab-grey-mid)">Words from Oxford University Press (2024, 2025, 2026a, 2026b), Dictionary.com (2026) and Collins Dictionary (2026); example sentences added for illustration.</p>
+
+  <p class="section-label">Old words, new meanings</p>
+  <ul class="plain">
+    <li><strong>slop:</strong> once wet, unpleasant food; now poor-quality content made by AI.</li>
+    <li><strong>ghost:</strong> to stop answering someone without explaining why (<em>He ghosted me after the interview</em>).</li>
+    <li><strong>thread:</strong> a series of connected posts.</li>
+    <li><strong>viral:</strong> spreading very fast online, like a virus.</li>
+    <li><strong>troll:</strong> a person who writes comments to upset others.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Be careful:</strong> slang dates quickly. A word that is popular today may sound old next year, and readers outside the group may not understand it.</p>
+    <p><strong>Think about it:</strong> which of these words will people still use in five years?</p>
+  </div>
+</div>
+</div>
+
+<!-- 5 · ALGOSPEAK -->
 <div class="tab-panel" id="tab-algospeak">
 <div class="container">
   <h2>Algospeak</h2>
@@ -179,17 +281,20 @@ footer.site-footer p { margin-bottom: 8px; }
     <thead><tr><th>Technique</th><th>Examples</th><th>Means</th></tr></thead>
     <tbody>
       <tr><td>Replacement words</td><td><em>unalive</em></td><td>dead, kill</td></tr>
+      <tr><td>Code words</td><td><em>swimmers</em>, <em>dance party</em></td><td>vaccinated people, an anti-vaccine group</td></tr>
       <tr><td>Changed spelling</td><td><em>seggs</em></td><td>sex</td></tr>
       <tr><td>Similar sound</td><td><em>leg booty</em></td><td>LGBTQ</td></tr>
       <tr><td>Similar-looking words</td><td><em>panini</em>, <em>panda express</em></td><td>pandemic</td></tr>
+      <tr><td>Swapped letters</td><td><em>blink in lio</em></td><td>link in bio</td></tr>
       <tr><td>Symbols in words</td><td><em>c0vid</em>, <em>v@ccine</em></td><td>COVID, vaccine</td></tr>
       <tr><td>Euphemism</td><td><em>grippy sock vacation</em></td><td>a stay in a psychiatric hospital</td></tr>
     </tbody>
   </table>
-  <p style="font-size:0.875rem;color:var(--lab-grey-mid)">Examples from Merriam-Webster (n.d.) and Dictionary.com (n.d.); <em>c0vid</em>, <em>v@ccine</em> and <em>grippy sock vacation</em> added for illustration.</p>
+  <p style="font-size:0.875rem;color:var(--lab-grey-mid)">Examples from Merriam-Webster (n.d.), Dictionary.com (n.d.) and Lorenz (2022); <em>c0vid</em>, <em>v@ccine</em> and <em>grippy sock vacation</em> added for illustration.</p>
 
   <p class="section-label">Not entirely new</p>
   <p>People have long used coded language to get around censorship. Early internet users wrote <em>leetspeak</em>, replacing letters with numbers and symbols (<em>h4ck3r</em> for <em>hacker</em>) to get past word filters (AlgoSpeak, n.d.).</p>
+  <p>It is not only English, either. Chinese internet users wrote <em>river crab</em> to talk about censorship, because the word sounds like <em>harmony</em>, the official term. When <em>river crab</em> was blocked too, they changed to <em>aquatic product</em> (CBC News, 2025).</p>
 
   <div class="callout">
     <p><strong>Think about it:</strong> what happens to a coded word such as <em>unalive</em> when people use it outside social media, where no filter blocks the original word?</p>
@@ -197,7 +302,7 @@ footer.site-footer p { margin-bottom: 8px; }
 </div>
 </div>
 
-<!-- 4 · INTERNET ENGLISH -->
+<!-- 6 · INTERNET ENGLISH -->
 <div class="tab-panel" id="tab-history">
 <div class="container">
   <h2>Internet English</h2>
@@ -222,7 +327,7 @@ footer.site-footer p { margin-bottom: 8px; }
 </div>
 </div>
 
-<!-- 5 · SOURCES -->
+<!-- 7 · SOURCES -->
 <div class="tab-panel" id="tab-sources">
 <div class="container">
   <h2>Sources</h2>
@@ -230,12 +335,52 @@ footer.site-footer p { margin-bottom: 8px; }
 
   <div class="ref">
     <p class="hang">AlgoSpeak. (n.d.). <em>What is algospeak?</em> <a href="https://www.algospeak.net/what-is-algospeak" target="_blank">https://www.algospeak.net/what-is-algospeak</a></p>
-    <p class="meta">A source of tab 3: definition, reasons and history.</p>
+    <p class="meta">A source of tab 5: definition, reasons and history.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">ASERT. (n.d.). <em>Tone indicators in online communication</em>. PA Autism. <a href="https://paautism.org/resource/tone-indicators-in-online-communication/" target="_blank">https://paautism.org/resource/tone-indicators-in-online-communication/</a></p>
+    <p class="meta">A source of tab 3: tone tags.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Binghamton University. (2017). <em>Study: Punctuation in text messages helps replace cues found in face-to-face conversations</em>. <a href="https://www.binghamton.edu/news/story/873/study-punctuation-in-text-messages-helps-replace-cues-found-in-face-to-face" target="_blank">https://www.binghamton.edu/news/story/873/study-punctuation-in-text-messages-helps-replace-cues-found-in-face-to-face</a></p>
+    <p class="meta">A source of tab 3: full stops.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">CBC News. (2025, July 27). <em>Dead or 'unalive'? How social platforms — and algorithms — are shaping the way we talk</em>. <a href="https://www.cbc.ca/lite/story/1.7594212" target="_blank">https://www.cbc.ca/lite/story/1.7594212</a></p>
+    <p class="meta">A source of tab 5: Chinese examples.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Collins Dictionary. (2026). <em>Collins' Word of the Year 2026: A year of being outdone</em>. <a href="https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/" target="_blank">https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/</a></p>
+    <p class="meta">A source of tab 4: <em>mogging</em>.</p>
   </div>
 
   <div class="ref">
     <p class="hang">Dictionary.com. (n.d.). <em>Algospeak</em>. <a href="https://www.dictionary.com/culture/slang/algospeak" target="_blank">https://www.dictionary.com/culture/slang/algospeak</a></p>
-    <p class="meta">A source of tab 3: examples.</p>
+    <p class="meta">A source of tab 5: examples.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Dictionary.com. (2022, September 28). <em>How Gen Z uses emoji: A guide for millennials</em>. <a href="https://www.dictionary.com/e/gen-z-explains-emoji-to-millennials/" target="_blank">https://www.dictionary.com/e/gen-z-explains-emoji-to-millennials/</a></p>
+    <p class="meta">A source of tab 3: 😭.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Dictionary.com. (2026). <em>Dictionary.com's 2026 Word of the Year is…</em> <a href="https://www.dictionary.com/word-of-the-year" target="_blank">https://www.dictionary.com/word-of-the-year</a></p>
+    <p class="meta">A source of tab 4: <em>maxxing</em>.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Ferdinands, B. (2025, July 2). <em>Thumbs up: Good or passive aggressive? How emojis became the most confusing kind of online language</em>. The Conversation. <a href="https://theconversation.com/thumbs-up-good-or-passive-aggressive-how-emojis-became-the-most-confusing-kind-of-online-language-259151" target="_blank">https://theconversation.com/thumbs-up-good-or-passive-aggressive-how-emojis-became-the-most-confusing-kind-of-online-language-259151</a></p>
+    <p class="meta">A source of tab 3: emoji.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Lorenz, T. (2022, April 8). Internet 'algospeak' is changing our language in real time, from 'nip nops' to 'le dollar bean'. <em>The Washington Post</em>.</p>
+    <p class="meta">A source of tab 5: code words.</p>
   </div>
 
   <div class="ref">
@@ -250,12 +395,32 @@ footer.site-footer p { margin-bottom: 8px; }
 
   <div class="ref">
     <p class="hang">Merriam-Webster. (n.d.). <em>Algospeak</em>. <a href="https://www.merriam-webster.com/slang/algospeak" target="_blank">https://www.merriam-webster.com/slang/algospeak</a></p>
-    <p class="meta">A source of tab 3: definition and examples.</p>
+    <p class="meta">A source of tab 5: definition and examples.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Oxford University Press. (2024). <em>'Brain rot' named Oxford Word of the Year 2024</em>. <a href="https://corp.oup.com/news/brain-rot-named-oxford-word-of-the-year-2024/" target="_blank">https://corp.oup.com/news/brain-rot-named-oxford-word-of-the-year-2024/</a></p>
+    <p class="meta">A source of tab 4.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Oxford University Press. (2025). <em>Oxford Word of the Year 2025</em>. <a href="https://corp.oup.com/word-of-the-year/" target="_blank">https://corp.oup.com/word-of-the-year/</a></p>
+    <p class="meta">A source of tab 4: <em>rage bait</em>.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Oxford University Press. (2026a). <em>Peace named Oxford Children's Word of the Year for 2025</em>. <a href="https://corp.oup.com/news/peace-named-oxford-childrens-word-of-the-year-for-2025/" target="_blank">https://corp.oup.com/news/peace-named-oxford-childrens-word-of-the-year-for-2025/</a></p>
+    <p class="meta">A source of tab 4: <em>six-seven</em>.</p>
+  </div>
+
+  <div class="ref">
+    <p class="hang">Oxford University Press. (2026b). <em>Slopaganda is the Oxford Word of the Year 2026</em>. <a href="https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/" target="_blank">https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/</a></p>
+    <p class="meta">A source of tab 4.</p>
   </div>
 
   <div class="ref">
     <p class="hang">The Open University. (2011). <em>The history of English: Internet English (9/10)</em> [Video]. YouTube. <a href="https://youtu.be/OPltpdu9KGM" target="_blank">https://youtu.be/OPltpdu9KGM</a></p>
-    <p class="meta">The source of tab 4. A <a href="https://media-podcast.open.ac.uk/feeds/history-of-english/transcript/historyofenglish09_01478_14767.pdf" target="_blank">transcript</a> is available from the Open University.</p>
+    <p class="meta">The source of tab 6. A <a href="https://media-podcast.open.ac.uk/feeds/history-of-english/transcript/historyofenglish09_01478_14767.pdf" target="_blank">transcript</a> is available from the Open University.</p>
   </div>
 
   <div class="callout">
@@ -270,7 +435,7 @@ footer.site-footer p { margin-bottom: 8px; }
     <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
        <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
        <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
-    <p>Sources: AlgoSpeak (n.d.); Dictionary.com (n.d.); McCulloch (2015, 2023); Merriam-Webster (n.d.); The Open University (2011).</p>
+    <p>Sources: see tab 7.</p>
     <p>Created with Claude Opus 5.5.</p>
   </div>
 </footer>
