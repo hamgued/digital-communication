@@ -53,6 +53,9 @@ footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
 footer.site-footer a { color: var(--lab-white); }
 footer.site-footer p { margin-bottom: 8px; }
 
+@media (min-width: 769px) {
+  .grid-2 > .card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+}
 @media (max-width: 768px) {
   .grid-2 { grid-template-columns: 1fr; }
   .container { padding: 40px 20px 60px; }
@@ -110,7 +113,7 @@ footer.site-footer p { margin-bottom: 8px; }
     </a>
     <a class="card" href="internet-language.html">
       <h2>Internet Language</h2>
-      <p>How people write online: informal spellings, emoji, hashtags, laughter and algospeak.</p>
+      <p>How people write online: informal spellings, laughter, tone, emoji, new words and algospeak.</p>
       <span class="go">Open Internet Language &rarr;</span>
     </a>
     <a class="card" href="netiquette.html">
