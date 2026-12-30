@@ -48,10 +48,6 @@ a.card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
 a.card p { color: var(--lab-grey-mid); margin-bottom: 16px; }
 a.card .go { font-size: 0.875rem; font-weight: 700; color: var(--lab-teal); }
 
-footer.site-footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; font-size: 0.875rem; }
-footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
-footer.site-footer a { color: var(--lab-white); }
-footer.site-footer p { margin-bottom: 8px; }
 
 @media (min-width: 769px) {
   .grid-2 > .card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
@@ -69,6 +65,10 @@ footer.site-footer p { margin-bottom: 8px; }
 .site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
 .site-nav a:hover { color: var(--lab-black); }
 .site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; text-align: center; font-size: 0.875rem; }
+footer a { color: var(--lab-white); }
+footer { line-height: 1.6; }
+footer p { margin: 0; }
 </style>
 </head>
 <body>
@@ -124,13 +124,11 @@ footer.site-footer p { margin-bottom: 8px; }
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="inner">
-    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
-       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
-       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
-    <p>Created with Claude Opus 5.6.</p>
-  </div>
+<footer>
+  <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    — Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+  <p>Created with Claude Opus 5.6.</p>
 </footer>
 
 </body>

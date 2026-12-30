@@ -200,13 +200,6 @@ ol.plain li { margin-bottom: 6px; }
 .back-top { display: inline-block; margin-top: 32px; font-size: 0.875rem; color: var(--lab-teal); cursor: pointer; font-weight: 700; }
 
 /* ── FOOTER ── */
-footer.site-footer {
-  background: var(--lab-footer-bg); color: var(--lab-footer-text);
-  padding: 40px 24px; font-size: 0.875rem;
-}
-footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
-footer.site-footer a { color: var(--lab-white); }
-footer.site-footer p { margin-bottom: 8px; }
 
 @media (max-width: 768px) {
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
@@ -225,6 +218,10 @@ footer.site-footer p { margin-bottom: 8px; }
 .site-nav a { color: var(--lab-grey-mid); font-size: 0.875rem; font-weight: 700; padding: 10px 16px; text-decoration: none; }
 .site-nav a:hover { color: var(--lab-black); }
 .site-nav a.current { background: var(--lab-teal); color: var(--lab-white); }
+footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; text-align: center; font-size: 0.875rem; }
+footer a { color: var(--lab-white); }
+footer { line-height: 1.6; }
+footer p { margin: 0; }
 </style>
 </head>
 <body>
@@ -245,7 +242,8 @@ footer.site-footer p { margin-bottom: 8px; }
   <p class="lede">What the field is, which skills employers ask for, and where the careers are.</p>
   <div class="credit">
     Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
-    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>)
+    (Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a>)
   </div>
 </section>
 
@@ -479,21 +477,19 @@ footer.site-footer p { margin-bottom: 8px; }
   </div>
 
   <p class="section-label">How this tool was built</p>
-  <p>The content was adapted and reorganized from the source above for the Language Centre at <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a>. The exercises, the skills check and the career questions were written for this tool.</p>
+  <p>The content was adapted and reorganized from the source above for the Language Centre at <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a>. The exercises, the skills check and the career questions were written for this tool.</p>
 
   <p class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</p>
 </div>
 </div>
 
 
-<footer class="site-footer">
-  <div class="inner">
-    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
-       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
-       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
-    <p>Source: Doyle, L. (2025). <a href="https://bachelors-completion.northeastern.edu/knowledge-hub/what-is-digital-communication/" target="_blank">What is digital communication?</a> Northeastern University Bachelor's Completion.</p>
-    <p>Created with Claude Opus 5.6.</p>
-  </div>
+<footer>
+  <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    — Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+  <p>Created with Claude Opus 5.6.</p>
 </footer>
 
 <script>

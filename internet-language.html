@@ -60,10 +60,6 @@ table.scale th { background: var(--lab-grey-light); font-size: 0.8125rem; text-t
 .feat h3 { font-size: 1.0625rem; margin-bottom: 4px; }
 .feat p { margin-bottom: 8px; }
 .feat .ex { margin-top: 0; }
-footer.site-footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; font-size: 0.875rem; }
-footer.site-footer .inner { max-width: 1200px; margin: 0 auto; }
-footer.site-footer a { color: var(--lab-white); }
-footer.site-footer p { margin-bottom: 8px; }
 @media (max-width: 768px) {
   .container { padding: 40px 20px 60px; }
   .hero { padding: 40px 20px; }
@@ -86,6 +82,10 @@ footer.site-footer p { margin-bottom: 8px; }
   table.words td:nth-child(3)::before { content: 'How it is made: '; font-weight: 700; }
   table.words td:nth-child(4)::before { content: 'Example: '; font-weight: 700; }
 }
+footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 40px 24px; text-align: center; font-size: 0.875rem; }
+footer a { color: var(--lab-white); }
+footer { line-height: 1.6; }
+footer p { margin: 0; }
 </style>
 </head>
 <body>
@@ -430,14 +430,11 @@ footer.site-footer p { margin-bottom: 8px; }
 </div>
 </div>
 
-<footer class="site-footer">
-  <div class="inner">
-    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a> — Language Centre,
-       <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
-       <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
-    <p>Sources: see tab 7.</p>
-    <p>Created with Claude Opus 5.6.</p>
-  </div>
+<footer>
+  <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank">Hamid Guedra</a>
+    — Language Centre, <a href="https://lab.fi/en" target="_blank">LAB University of Applied Sciences</a> /
+    <a href="https://www.lut.fi/en" target="_blank">LUT University</a></p>
+  <p>Created with Claude Opus 5.6.</p>
 </footer>
 
 <script>
